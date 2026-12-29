@@ -1,26 +1,62 @@
-# Private research repository: explicit staging is still required.
+# MemoryFlow ACL 2027 Repository — .gitignore
+# Keep secrets, weights, caches, logs, and large raw datasets out of version control.
+
+# Secrets & keys
 .env
 .env.*
 *.pem
 *.key
 id_rsa*
 id_ed25519*
+*secret*
+*credential*
+
+# Python & tooling caches
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 .conda*/
-*.pyc
+*.egg-info/
+
+# Model weights & checkpoints
 *.pt
 *.pth
 *.ckpt
+*.bin
 *.safetensors
+*.gguf
+*.onnx
+
+# NumPy binaries (blocked globally, explicitly allowed for lightweight Shapley probe matrices)
 *.npz
 *.npy
+!plot_data/shapley_matrices/*.npz
+!plot_data/shapley_matrices/**/*.npz
+
+# Archives, logs, and large raw outputs
 *.tar.gz
+*.tgz
 *.zip
 *.log
 *.jsonl
 !**/samples/*.jsonl
 !**/examples/*.jsonl
+
+# Raw large datasets (kept on read-only data volumes; see data/README.md)
 data/raw/
+data/*.json
+!data/samples/*.json
 artifacts/raw/
+
+# LaTeX build intermediates
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.out
+paper/**/*.synctex.gz
+paper/**/*.toc
