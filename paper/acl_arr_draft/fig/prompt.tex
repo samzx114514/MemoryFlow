@@ -1,0 +1,212 @@
+\begin{tcolorbox}
+[colback=lightgray!20,colframe=darkgray!80,title=Initial Outline Generation Prompt]
+\label{tab:factstruct_initial_outline_prompt}
+
+You are a research assistant. Your task is to generate an initial research outline scaffold for iterative refinement, rather than a complete final outline.
+
+\textbf{User Query:}
+
+\texttt{\{query\}}
+
+\textbf{Initial Evidence:}
+
+\texttt{\{initial\_documents\}}
+
+\textbf{User Constraints:}
+
+\texttt{\{user\_constraints\}}
+ 
+Before generating the outline, internally identify the required analysis dimensions, target entities, comparison requirements, and expected output type in the user query. The outline must cover all explicit requirements in the query and avoid irrelevant background sections.
+
+Generate a minimal usable outline scaffold. Prefer 3--5 top-level sections. Add second-level sections only when necessary. Do not over-expand the outline at initialization time.
+
+\textbf{\textit{Response Format:}}
+
+Return only a JSON object in the same language as the user query:
+
+\texttt{\{}
+\texttt{"title": "root title",}
+\texttt{"children": [\{"title": "section title", "children": []\}]}
+\texttt{\}}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}
+[colback=lightgray!20,colframe=darkgray!80,title=Outline Operation Decision Prompt]
+\label{tab:factstruct_outline_decision_prompt_aligned}
+
+You are the Outline Agent in ScaffoldAgent. At each optimization step, your task is to decide how the evolving outline tree should be updated by selecting the appropriate structural operation for the chosen outline node.
+
+\textbf{User Query:}
+
+\texttt{\{user\_query\}}
+
+\textbf{User Constraints:}
+
+\texttt{\{user\_constraints\}}
+
+\textbf{Current Outline Tree:}
+
+\texttt{\{outline\_tree\}}
+
+\textbf{Selected Target Node:}
+
+\texttt{\{selected\_target\_node\}}
+
+\textbf{Node Utility Statistics:}
+
+\texttt{\{node\_utility\_statistics\}}
+
+
+If \texttt{selected\_target\_node} is provided, keep it as the target node and choose only the operation. If it is not provided, select a target node by considering historical utility feedback, visit counts, evidence support, user constraints, and whether the node remains under-developed or unstable. Then choose exactly one operation from:
+
+\texttt{Expansion}, \texttt{Contraction}, \texttt{Revision}.
+
+Use \texttt{Expansion} when the selected node is too broad or lacks sufficient topical granularity for focused retrieval and writing. Use \texttt{Contraction} when sibling nodes are redundant, semantically overlapping, or overly fragmented. Use \texttt{Revision} when the selected node is weakly supported, outdated, or misaligned with its accumulated evidence, while the tree structure should remain unchanged.
+
+\textbf{\textit{Response Format:}}
+
+Return only one JSON object:
+
+\texttt{\{}
+\texttt{"target\_node": "selected or newly chosen node id/title",}
+\texttt{"operation": "Expansion | Contraction | Revision",}
+\texttt{"reasoning": "brief reason grounded in utility statistics and diagnostics",}
+\texttt{\}}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}
+[colback=lightgray!20,colframe=darkgray!80,title=Expansion Prompt]
+\label{tab:factstruct_expansion_prompt}
+
+You are the Expansion operator in ScaffoldAgent. New evidence has been retrieved for a selected outline node. Your task is to locally expand this target node into a small set of evidence-supported child nodes.
+
+\textbf{Original User Query:}
+
+\texttt{\{query\}}
+
+\textbf{User Constraints:}
+
+\texttt{\{user\_constraints\}}
+
+\textbf{Current Outline Tree:}
+
+\texttt{\{current\_outline\}}
+
+\textbf{Target Node:}
+
+\texttt{\{target\_node\}}
+
+\textbf{Retrieved Evidence:}
+
+\texttt{\{retrieved\_documents\}}
+
+Perform an independent local optimization for the target node. Expand only the target node into a small set of parallel child nodes, typically 2--4. Each new child node should represent a distinct subtopic, be specific enough for focused retrieval and writing, and be directly supported by the retrieved evidence. Do not modify unrelated nodes, parent nodes, or sibling nodes. The refined subtree must remain aligned with the original user query and user constraints.
+
+\textbf{\textit{Response Format:}}
+
+Return only the JSON subtree for the target node, in the same language as the user query:
+
+\texttt{\{}
+\texttt{"title": "target node title",}
+\texttt{"children": [}
+\texttt{\{"title": "expanded child title", "children": []\}}
+\texttt{]}
+\texttt{\}}
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}
+[colback=lightgray!20,colframe=darkgray!80,title=Contraction Prompt]
+\label{tab:factstruct_compression_prompt}
+
+You are the Contraction operator in ScaffoldAgent. Your task is to locally consolidate sibling nodes under a selected parent node when they are semantically overlapping, overly fragmented, redundant, or supported by similar evidence.
+
+\textbf{Original User Query:}
+
+\texttt{\{query\}}
+
+\textbf{User Constraints:}
+
+\texttt{\{user\_constraints\}}
+
+\textbf{Current Outline Tree:}
+
+\texttt{\{current\_outline\}}
+
+\textbf{Target Parent Node:}
+
+\texttt{\{parent\_node\}}
+
+\textbf{Sibling Nodes to Compress:}
+
+\texttt{\{child\_nodes\}}
+
+\textbf{Existing Evidence Summaries:}
+
+\texttt{\{evidence\_summaries\}}
+
+Perform an independent local contraction under the target parent. Preserve the parent node title, the parent node's responsibility, and the global outline direction. Only modify the children of the target parent; do not change unrelated nodes, ancestors, or sibling groups outside this parent. Merge overlapping, redundant, or overly fragmented children into representative child nodes. The contracted children must jointly preserve the key information of the original children, remain grounded in the existing evidence, and stay aligned with the original user query and user constraints.
+
+The number of children after contraction should be smaller than the original number whenever consolidation is justified, while avoiding over-compression. As an implementation guideline, 3 children are typically contracted into 2; 4 children into 2 or 3; and 5 or more children into approximately half of the original number. Keep at least two children whenever possible.
+
+\textbf{\textit{Response Format:}}
+
+Return only the JSON subtree for the target parent, in the same language as the user query:
+
+\texttt{\{}
+\texttt{"title": "parent node title",}
+\texttt{"children": [}
+\texttt{\{"title": "contracted child title", "children": []\}}
+\texttt{]}
+\texttt{\}}
+\end{tcolorbox}
+
+
+
+\begin{tcolorbox}
+[colback=lightgray!20,colframe=darkgray!80,title=Revision Prompt]
+\label{tab:factstruct_revision_prompt}
+
+You are the Revision operator in ScaffoldAgent. Your task is to locally revise the intent or titles of a selected node's local child nodes so that they are better aligned with the available evidence, diagnostics, and user constraints. This task is not Expansion or Contraction. The outline structure must remain unchanged.
+
+\textbf{Original User Query:}
+
+\texttt{\{query\}}
+
+\textbf{User Constraints:}
+
+\texttt{\{user\_constraints\}}
+
+\textbf{Current Outline Tree:}
+
+\texttt{\{current\_outline\}}
+
+\textbf{Selected Node:}
+
+\texttt{\{selected\_node\}}
+
+\textbf{Local Child Nodes:}
+
+\texttt{\{child\_nodes\}}
+
+\textbf{Evidence and Diagnostics:}
+
+\texttt{\{evidence\_and\_diagnostics\}}
+
+Revise the selected node's local child titles to make them more specific, informative, and better grounded in the available evidence. Do not add child nodes. Do not remove child nodes. Do not change the hierarchy. Do not change the selected node title. Revise at least one local child title when evidence misalignment, weak support, or outdated wording is identified. The revised child titles must preserve the original responsibility of the selected node and remain aligned with the original user query and user constraints.
+
+\textbf{\textit{Response Format:}}
+
+Return only the JSON subtree for the selected node, in the same language as the user query:
+
+\texttt{\{}
+\texttt{"title": "selected node title",}
+\texttt{"children": [}
+\texttt{\{"title": "updated child title", "children": []\}}
+\texttt{]}
+\texttt{\}}
+\end{tcolorbox}
+

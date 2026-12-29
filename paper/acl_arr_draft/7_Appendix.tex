@@ -1,0 +1,397 @@
+\section{Evaluation Datasets}
+\label{sec:benchmark}
+
+The benchmark contains 438 recorded trajectories and 650 target statements across four modules and six collections (Table~\ref{tab:benchmark}). It covers at least 14 agent frameworks, with trajectories reaching 75.7K tokens. The collection descriptions below distinguish the task origins and harnesses from the provenance annotations evaluated in this work.
+
+\subsection{Dataset Descriptions}
+\label{mf:app:source-coverage}
+We organize the collected trajectories into the following six subsets. The descriptions identify their original task resources and agent harnesses; the evaluated items are the retained trajectories and target statements, rather than the complete original benchmark splits. All subsets use the source and intermediate-dependency annotations detailed below.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{QA / GenMem (Module A1).} GenMem contains 37 trajectories and 100 targets from controlled knowledge-synthesis executions. Its task origins include multi-hop resources---HotpotQA~\citep{yang2018hotpotqa}, 2WikiMultiHopQA~\citep{ho2020constructing}, and MuSiQue~\citep{trivedi2022musique}---designed to combine information across documents or connected reasoning steps. Natural Questions~\citep{kwiatkowski2019natural} supplies real search queries, PopQA~\citep{mallen2023trust} covers entity-centric factual knowledge including less popular entities, and HealthBench~\citep{arora2025healthbench} provides open-ended health-conversation tasks. The main-table QA row uses the blind evaluation portion of this collection.
+
+\item \textbf{Deep Research / DR2 (Module A2).} DR2 contains 50 trajectories and 100 targets from DeepResearch 2 with the SP2 harness. This collection represents deep-research workflows in which evidence gathering and intermediate synthesis precede the target statements. It tests provenance through research content generated over successive calls. DR2 denotes this collected workflow subset, distinct from the DeepResearchBench task origin used in the Dialogue collection.
+
+\item \textbf{Wide Search / WideSearch (Module A3).} WideSearch contains 71 trajectories and 80 targets collected with StackPlanner2 and HarnessRL. The tasks emphasize broad information gathering. Its 43 unsupported targets add a substantial negative set for assessing whether a tracing method assigns sources to statements without complete support, alongside recovery of the supported targets' evidence.
+
+\item \textbf{Failed Executions / Failure (Module B).} This collection contains 124 failed trajectories and 150 targets from software and interactive-agent executions. SWE-agent~\citep{yang2024sweagent} is an agent framework providing repository navigation, editing, and execution interfaces; SWE-bench Pro (SWE-Pro)~\citep{deng2025swebenchpro} supplies long-horizon software-engineering tasks that can require multi-file changes. The interactive task origins include $\tau^2$-Bench~\citep{barres2025tau2bench}, where both agent and user can act on a shared environment, and TheAgentCompany~\citep{xu2024theagentcompany}, which provides a simulated workplace with browsing, programming, and communication tasks. Here, provenance is evaluated within failed execution records; decisive-error localization remains a separate downstream task.
+
+\item \textbf{Rule Following / DCC (Module C).} DCC contains 98 trajectories and 120 targets from NBA, CLAUSE, and FinAuditing, using five harnesses: SP2, Codex, OpenHands, mini-SWE, and OpenCode. It complements the other collections with complex rule-following executions and dense evidence combinations: 86 targets require at least three source leaves. DCC is retained in the supplementary six-subset evaluation.
+
+\item \textbf{Multi-Turn Research / Dialogue (Module D).} Dialogue contains 58 trajectories and 100 targets with task origins from DeepResearchBench~\citep{du2025deepresearch} and BrowseComp-Plus~\citep{chen2025browsecompplus}, collected using TC-RAG, OpenHands, and StackPlanner. The former concerns research-report generation and citation grounding; the latter provides controlled deep-search evaluation over a fixed corpus with human-verified supporting documents. Our collection scores provenance within the recorded dialogues, connecting later claims to earlier responses and the evidence those responses summarize. The task-level counts for the two origins are reported in Table~\ref{mf:tab:task-breakdown}.
+\end{itemize}
+
+\begin{table}[t]
+    \centering
+\mftablestyle
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lrrrrrr}
+        \toprule
+\rowcolor{gray!15}
+\textbf{Subset} & \textbf{Tr.} & \textbf{Tgt.} & \textbf{1-src} & \textbf{2-src} & \textbf{$3{+}$} & \textbf{Unsup.} \\
+        \midrule
+        A1 GenMem & 37 & 100 & 25 & 35 & 31 & 9 \\
+        A2 DR2 & 50 & 100 & 25 & 35 & 30 & 10 \\
+        A3 WideSearch & 71 & 80 & 28 & 8 & 1 & 43 \\
+        B Failure & 124 & 150 & 29 & 28 & 61 & 32 \\
+        C DCC & 98 & 120 & 3 & 15 & 86 & 16 \\
+        D Dialogue & 58 & 100 & 20 & 25 & 34 & 21 \\
+        \midrule
+        Total & 438 & 650 & 130 & 146 & 243 & 131 \\
+        \bottomrule
+\end{tabular}
+    }
+    \caption{Benchmark composition. Tr./Tgt.: trajectories/targets. Source-count columns distinguish one, two, and at least three gold source leaves; Unsup.: unsupported targets.}
+    \label{tab:benchmark}
+\end{table}
+
+\paragraph{Evidence coverage.}
+Across the full collection, 146 targets require two sources, 243 require at least three, and 131 (20.2\%) are unsupported. Source and intermediate-hop annotations distinguish missing original evidence from missing dependencies along the trajectory. Multiple targets within the same trajectory also expose repeated extraction over shared history, motivating the shared-processing evaluation in Section~\ref{sec:experiments}.
+
+\subsection{Task-Level Evaluation Splits}
+\label{mf:app:task-breakdown}
+The task-level source-recovery comparison contains 479 targets: 369 supported and 110 unsupported. QA is the presentation name for the 49-target GenMem blind subset. Deep Research and Wide Search retain the DR2 and WideSearch populations. Dialogue is split by DeepResearchBench or BrowseComp-Plus origin, and failed executions by task family, as detailed in Table~\ref{mf:tab:task-breakdown}.
+\begin{table*}[t]
+\centering
+\mftablestyle\begin{tabular}{llrrrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Setting} & \textbf{Task} & \textbf{Trajectories} & \textbf{Targets} & \textbf{Supported} & \textbf{Unsupported} \\
+\midrule
+Search/research & QA (blind) & 19 & 49 & 45 & 4 \\
+Search/research & Deep Research & 50 & 100 & 90 & 10 \\
+Search/research & Wide Search & 71 & 80 & 37 & 43 \\
+Multi-turn & DeepResearchBench & 47 & 80 & 66 & 14 \\
+Multi-turn & BrowseComp-Plus & 11 & 20 & 13 & 7 \\
+Failure & SWE-agent & 27 & 35 & 29 & 6 \\
+Failure & SWE-bench Pro & 27 & 35 & 22 & 13 \\
+Failure & $\tau^2$ & 40 & 45 & 39 & 6 \\
+Failure & TheAgentCompany & 30 & 35 & 28 & 7 \\
+\bottomrule
+\end{tabular}
+\caption{Task-level evaluation populations. DCC's 120 targets enter the 599-target six-subset evaluation; runtime uses the complete 650-target collection.}
+\label{mf:tab:task-breakdown}
+\end{table*}
+Source F1 excludes unsupported targets. Baseline signals, output-selection rules, and backbone identities are described in Appendix~\ref{mf:app:baselines}.
+
+\subsection{Provenance Annotations}
+\label{mf:app:annotations}
+\paragraph{Objects and outputs.}
+Let $\mathcal{T}$ denote a recorded trajectory of role-tagged messages grouped by model call, and let $c$ be a target statement copied verbatim from its recorded text. The task maps $(\mathcal{T},c)$ to two complementary outputs: a set of original-source leaves $\mathcal{L}_c$ and an intermediate dependency graph $\mathcal{G}_c$. Gold support graphs are directed acyclic graphs connecting sources, intervening content, and targets; their paths can share intermediate notes or converge on the same source. Predicted graphs retain the local edges explored by the tracing procedure, including edges outside the final selected source set (Appendix~\ref{mf:app:algorithm}). Under the \emph{Trajectory-In Trajectory-Out} (TITO) protocol, both targets and provenance references remain anchored in recorded content rather than newly generated explanations.
+
+\paragraph{Support annotations.}
+The two annotation layers distinguish \emph{what supports the target} from \emph{how that support passes through the trajectory}. Source leaves close at original evidence rather than stopping at a derived note, and intermediate-hop annotations retain the supporting paths. For Figure~\ref{fig:information-flow}, identifying note M alone is incomplete: the original leaves are A and B, with paths passing through M.
+
+These gold annotations describe support in the recorded trajectory, not intervention-verified causal influence on the model. An attended-to source may fail to support a statement, while an annotated supporting source need not be causally decisive for its generation. The benchmark therefore assesses source and path recovery against support annotations; it does not equate attention strength with factual support.
+
+\paragraph{Unsupported and partially supported targets.}
+A target without complete support receives an unsupported label. In particular, a compound statement mixing supported and unsupported content is rejected as a whole rather than labeled through its supported fragment. This label does not mean that every fragment lacks evidence, nor does it establish truth outside the trajectory. It distinguishes finding a related passage from establishing full support for the target.
+
+\section{Evaluation Protocol}
+\label{mf:app:evaluation}
+
+\paragraph{Source-set recovery.}
+For each supported target, the evaluator compares the predicted source-ID set with the annotated equivalent gold sets. It selects the gold set maximizing F1, breaking ties by recall, precision, and then smaller gold-set size. Precision and recall are computed from source-ID intersection, and target F1 is their harmonic mean. Subset source F1 averages target F1 over supported targets; the six-subset Macro F1 is the unweighted mean of six subset scores. C@10 is the fraction of supported targets for which at least one complete equivalent gold set is contained in the first ten ranked predictions.
+
+\paragraph{Intermediate recovery and rejection.}
+For each supported target with intermediate labels, edge counts are aggregated over annotated destination units, with equivalent direct-source sets matched at each destination. Predicted edges on non-gold destinations add false positives. Hop F1 averages the resulting target-level edge F1; PathC is the fraction of these targets for which every annotated hop has complete source coverage. Unsupported targets are excluded from source F1 and have a separate rejection rate. False abstention is measured on supported targets. The six-subset summary uses the 49-target blind GenMem portion, whereas the benchmark composition and reported total runtime describe the full 650-target collection.
+
+\section{Baseline Adaptation and Output Selection}
+\label{mf:app:baselines}
+We compare six methods spanning lexical relevance, support checking, parameter-based information flow, and context attribution. Each trajectory adapter returns recorded source-unit IDs under the common evaluation protocol (Appendix~\ref{mf:app:evaluation}); the original methods and the adapters' output rules have distinct roles.
+
+\paragraph{\ding{182} BM25.}
+BM25 is a probabilistic lexical ranker combining inverse document frequency, saturating term frequency, and document-length normalization~\citep{robertson1995okapi}. It provides a non-neural relevance comparison, testing how much source evidence can be recovered through surface overlap without access to the generator's parameters or attention.
+
+\paragraph{\ding{183} MiniCheck.}
+MiniCheck predicts whether a claim is supported by a grounding document~\citep{tang2024minicheck}. Its fact-checking models learn document--claim support from supervised examples, including synthetic factual errors. We use the separately named \texttt{Bespoke-MiniCheck-7B} checkpoint as a support-oriented comparison: it assesses textual grounding, a different objective from estimating which inputs influenced the generator.
+
+\paragraph{\ding{184} DFAMS.}
+DFAMS uses gradient signals and Shapley-based analysis to identify model information flow associated with query intent, then trains a multi-prototype alignment and routing module for federated retrieval~\citep{yang2026dfams}. The DFAMS-labelled trajectory comparator supplies a parameter-oriented contrast to input perturbation and attention-based signals. This adaptation concerns source-unit predictions; it does not redefine the original federated-retrieval task as claim provenance.
+
+\paragraph{\ding{185} ContextCite.}
+ContextCite attributes a selected generated statement to context sources by fitting an example-specific surrogate to source-ablation effects~\citep{cohenwang2024contextcite}. Its coefficients estimate how source inclusion affects the statement's generation probability. It serves as a perturbation-based comparison for source influence, with repeated model evaluations replacing reliance on a learned head-combination rule.
+
+\paragraph{\ding{186} AT2.}
+Attribution with Attention (AT2) learns a linear combination of attention-head features to predict source-ablation effects~\citep{cohenwang2025attention}. The estimator generalizes across attribution examples, amortizing the fitting cost, and supports both context and thought attribution. It tests a learned use of internal attribution signals without requiring a separate surrogate to be fitted for every target.
+
+\paragraph{\ding{187} FlashTrace.}
+FlashTrace performs multi-token attribution by aggregating target and contribution vectors before scoring, and recursively traces contributions through intermediate reasoning~\citep{pan2026flashtrace}. Its representation-contribution scores and recursion provide a comparator for efficient, mediated attribution. The original method already supports recursive tracing; the additional forest variant below evaluates the project's cross-call adapter.
+
+\paragraph{Trajectory adaptation and source selection.}
+The direct BM25, DFAMS, ContextCite, and AT2 adapters use Flat Top-5 source selection; the direct FlashTrace adapter uses recursive Top-5 selection. The MiniCheck comparison uses full-document support checking with a threshold gate. These are this study's output-selection settings, not universal cardinality constraints of the original methods. BM25 is backbone-independent, and MiniCheck uses its own checker; their shared results therefore appear in both generator-backbone blocks.
+
+\begin{table}[t]
+\centering
+\mftablestyle\begin{tabular}{p{0.19\linewidth}p{0.39\linewidth}p{0.33\linewidth}}
+\toprule
+\rowcolor{gray!15}
+\textbf{Method} & \textbf{Signal family} & \textbf{Output selection} \\
+\midrule
+BM25 & Lexical relevance & Flat Top-5; forest variant \\
+MiniCheck & Document support checking & Full-document threshold gate \\
+DFAMS & Parameter-level information flow & Flat Top-5 \\
+ContextCite & Source-ablation surrogate & Flat Top-5 \\
+AT2 & Learned attention-feature attribution & Flat Top-5; forest variant \\
+FlashTrace & Recursive representation attribution & Recursive Top-5; forest variant \\
+\bottomrule
+\end{tabular}
+\caption{Baseline signals and trajectory-adapter output rules.}
+\label{mf:tab:baseline-selection}
+\end{table}
+
+BM25, AT2, and FlashTrace are also combined with the provenance forest. Their local source scores enter cross-call propagation, and natural leaf selection determines the final source set (Appendix~\ref{mf:app:algorithm}). These variants compare complete tracing procedures: changing fixed Top-5 output to natural forest selection changes both traversal and final cardinality. A generator evaluated in the cross-model MemoryFlow study does not imply a corresponding evaluation of every baseline; unavailable comparisons remain \texttt{--}.
+
+\section{Calibration and Blind Evaluation}
+\label{mf:app:splits}
+
+The GenMem pilot defines 18 probe trajectories for calibration and 19 evaluation trajectories, with disjoint trajectory-ID sets. Each pilot partition contains 46 supported cases. In the final GenMem100 annotations, the same probe trajectories contain 51 targets (46 supported, 5 unsupported), and the evaluation trajectories contain 49 targets (45 supported, 4 unsupported). The blind set comprises exactly those 49 final targets, including their support labels, and is trajectory-disjoint from calibration. The pilot's 46 supported evaluation cases and the final blind set's 45 supported targets belong to different annotation versions and are retained as distinct counts. Model weights remain frozen during calibration.
+
+The supplementary six-subset comparison uses these 49 GenMem targets and all targets from the other five subsets, giving 599 targets in total: 473 supported and 126 unsupported. Source F1 is averaged over supported targets within each subset, followed by an unweighted average across the six subsets. The complete curated collection remains 650 targets (519 supported, 131 unsupported), and runtime measurements over that full workload retain their original scope. These populations distinguish calibration, blind source-recovery scoring, and full-workload cost accounting.
+
+\section{Implementation Details}
+\label{mf:app:implementation}
+
+\subsection{Execution Settings}
+\label{mf:app:environment}
+We implement the main Qwen2.5-7B and Qwen3-8B tracing runs in PyTorch with HuggingFace Transformers. For online tracing, backbones are loaded in BF16 and evaluation mode with parameter updates disabled. Visible units are serialized in recorded order with role tags, wrapped in the backbone's chat template, and followed by the logged continuation. Target prediction positions are scored on this replay without generating new trajectories.
+
+Each main backbone uses five selected heads (Appendix~\ref{mf:app:head-selection}). Known output queries within a call are extracted together, and their source-score maps are retained on CPU under trajectory and call IDs. Replay disables Transformer KV caching and stops once Q/K for the deepest selected layer are available. Reuse covers the queries extracted in the current batch.
+
+The main Qwen runner records model-loading time separately from per-dataset tracing time. Benchmark runtime covers the full 650-target collection; the fixed-workload efficiency comparison uses 49 trajectories and 124 targets. Delivery-time replay is measured with historical-call scores already computed, so its latency excludes constructing that historical cache.
+
+\subsection{Tracing Configuration}
+\label{mf:app:configuration}
+Table~\ref{mf:tab:configuration} gives the main-run tracing and extraction settings. Head-selection variations are described in Appendix~\ref{mf:app:head-selection}.
+\begin{table}[t]
+\centering
+\mftablestyle\begin{tabular}{p{0.61\linewidth}p{0.28\linewidth}}
+\toprule
+\rowcolor{gray!15}
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Retained heads in evaluated configurations & 5 \\
+Role-ratio threshold & 0.30 \\
+Maximum candidates per expansion & 8 \\
+Local score relative floor & 0.25 \\
+Expansion depth limit & 12 \\
+Non-root expansion mass floor & 0.01 \\
+Maximum scanned leaves & 10 \\
+Leaf relative cutoff & 0.10 \\
+Leaf cumulative-mass stopping level & 0.90 \\
+Intermediate repeat expansion & First eligible visit \\
+Cached object & Unit source scores \\
+Backbone parameter updates & None \\
+\bottomrule
+\end{tabular}
+\caption{Tracing and extraction settings. The mass floor gates non-root expansion, not direct leaf arrivals; the cumulative-mass threshold is a stopping level, not a guaranteed retained fraction.}
+\label{mf:tab:configuration}
+\end{table}
+
+\subsection{Model-specific Head Selection}
+\label{mf:app:head-selection}
+
+\paragraph{Shortlisting precedes filtering.}
+Table~\ref{mf:tab:verified-head-selection} lists the frozen configurations used in evaluation. For Qwen2.5-7B, role filtering is applied within the top 16 signed differential scores, and the retained heads also lie below $0.90L$. The Qwen3-8B universal selector explicitly imposes this depth limit. Selection thus operates within the initial shortlist; the model-specific budgets and layer constraints determine which of these candidates can be retained.
+
+\begin{table}[t]
+\centering
+\mftablestyle
+\begin{tabular}{p{0.39\linewidth}ccp{0.35\linewidth}}
+\toprule
+\rowcolor{gray!15}
+\textbf{Configuration} & \textbf{$B$} & \textbf{$K$} & \textbf{Layer eligibility} \\
+\midrule
+Qwen2.5-7B & 16 & 5 & Selected heads below $0.90L$ \\
+Qwen3-8B & 16 & 5 & Below $0.90L$ \\
+Qwen2.5-1.5B & 16 & 5 & Below $0.90L$ \\
+Qwen3-4B & 16 & 5 & Below $0.90L$ \\
+Qwen3-14B & 16 & 5 & Below $0.90L$ \\
+Llama-3.1-8B & 16 & 5 & Below $0.90L$ \\
+Mistral-Nemo-12B & 16 & 5 & Below $0.90L$ \\
+Gemma-3-12B, global & 24 & 5 & Below $0.90L$, global only \\
+Gemma-3-12B, unfiltered & 16 & 5 & Below $0.90L$ \\
+\bottomrule
+\end{tabular}
+\caption{Selected-head configurations. Unfiltered Gemma is an architecture ablation with five sliding-window heads; the global configuration uses five global-attention heads.}
+\label{mf:tab:verified-head-selection}
+\end{table}
+
+\paragraph{Shortlist extensions and fallback.}
+The additional-Qwen implementation computes the top 24 signed scores. If at least five heads pass the depth, positive-score, and role thresholds, it keeps the first five; the recorded selection rule distinguishes whether the first 16 already sufficed. If only three or four pass, the implementation keeps all passing heads. If fewer than three pass, it instead ranks eligible-depth candidates by $\max(\Delta_h,0)\operatorname{evR}(h)^2$ and keeps up to five. The reported Qwen2.5-1.5B, Qwen3-4B, and Qwen3-14B configurations use the hard-filter Top-16/Top-5 branch; the other branches are available fallback rules.
+
+\paragraph{Calibration targets and role probes.}
+The Qwen calibration procedure uses 46 supported targets from 18 probe trajectories. Gold-span matching considers annotated occurrences, overlapping candidate spans, and matching evidence text in prompt source columns. Text-inclusion matching requires stripped strings of at least 15 characters. Matching column token spans are merged and deleted, shortening the prompt; no fixed-length mask token is inserted. The logged continuation is preserved even when it contains a later repetition of removed evidence. For target output span $[a,b)$ and current prompt length $p$, logits from hidden positions $[p-1+a,p-1+b)$ predict the recorded target tokens.
+
+Role probing has a different scope from the target-conditioned loss. It reads every output-token prediction row of each probe call, using the sequence consisting of the prompt followed by the logged output except its last token. The Qwen2.5 canonical role ratio pools its 18 probe trajectories; Qwen3-8B and the additional-Qwen procedure use the first six probe trajectories. The role ratio pools source-column masses before taking the quotient. Head fusion normalizes the selected positive differential scores to sum to one; it does not additionally row-normalize each head's source matrix.
+
+\paragraph{Computational interpretation.}
+The empirical-Fisher block is $\widehat F_h^{(v)}=N^{-1}\sum_n\operatorname{vec}(g_{n,h}^{(v)})\operatorname{vec}(g_{n,h}^{(v)})^\top$. The elementwise accumulator computes $-W_h\odot\bar g_h-\tfrac12 W_h\odot\mathbb E[s_hg_h]$ and then sums over the head block. The streaming implementation accumulates only $s_h$ and $s_h^2$, giving the same head-summed empirical-Fisher approximation. The equality concerns two calculations of the same empirical-Fisher approximation; it does not make the estimator an exact Shapley value or a full-Hessian calculation.
+
+\subsection{Tracing Algorithm and Execution}
+\label{mf:app:algorithm}
+
+\paragraph{Recorded units and replay.}
+The trajectory index maps each provided unit ID to its text, type, and originating call. For a call, visible units are serialized in recorded visibility order with textual role tags. The resulting canonical user message receives the backbone chat template, followed by the call's recorded output units separated by spaces. Source spans cover unit text rather than the added role tags. Tokenizer offsets map source and output character intervals to token intervals. This is a normalized replay of recorded content, not an assertion that every original harness used this prompt format.
+
+For an output interval $[a,b)$, the required query positions are $\max(1,a)-1,\ldots,b-2$, clipped to the recorded sequence. The input is truncated just after the last required query position. Causal attention is normalized over all sequence positions up to and including the query position; source scores sum each visible unit's attention mass, average the output unit's query positions, and combine the selected heads using their normalized stored weights. No source-length normalization is applied.
+
+\paragraph{Forest traversal.}
+For each target, initialize a FIFO queue with its unit ID, originating call, mass $1$, and depth $0$; initialize empty expanded-unit, leaf-score, and intermediate-edge collections. The main configuration executes the following procedure:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Pop the first queue entry. Skip it if its unit ID is already expanded, its depth is at least $12$, or its non-root incoming mass is below $0.01$. Otherwise mark the unit expanded before obtaining its local scores.
+\item Exclude the destination itself and non-finite scores. Clip scores below zero and retain positive candidates. If none remain, take the eight highest finite raw scores and replace each by its score minus their minimum plus $10^{-6}$. With no finite candidate, stop this expansion.
+\item Sort candidates by descending score, breaking ties by ascending unit ID. Among the first eight, retain candidates scoring at least $0.25$ times the highest score. If the selection is empty, retain the best candidate. Divide selected scores by their sum to obtain local edge weights, and record these edges in the intermediate output.
+\item For each selected source with a known unit record, multiply the incoming mass by the local edge weight. If its type is \texttt{tool\_return} or \texttt{user\_query}, add this contribution to that leaf's score. Otherwise, if its originating call is known and it has not been expanded, append its unit ID, call ID, contribution, and incremented depth to the queue. Unknown records or unmapped intermediate units do not propagate.
+\item Continue until the queue is empty. Repeated queue entries are permitted, but an intermediate unit expands only on its first eligible dequeue; later mass arriving at an already expanded unit is not redistributed. Leaf scores consequently sum actual arriving contributions under this policy, rather than contributions from all DAG paths.
+\end{enumerate}
+The $0.01$ check applies to queued non-root expansion, not to a direct leaf arrival: a smaller contribution can still be added to a leaf. The depth bound applies before expansion, so nodes at depths $0$ through $11$ can produce edges.
+
+\paragraph{Final leaf selection.}
+Rank all reached leaves by descending score and ascending unit ID. Let $Z$ be the sum of \emph{all} reached leaf scores and $s_{\max}$ the largest score. Scan only the first ten ranked leaves. Keep the first; once a leaf has been kept, skip a candidate with score below $0.10s_{\max}$. After each retained candidate, add its score divided by $\max(Z,10^{-12})$ to the cumulative fraction, stopping at a fraction of at least $0.90$. This threshold may remain unmet because of the ten-leaf cap or relative cutoff. Retained scores are not renormalized after selection. Exported scores and edge weights are rounded to six decimal places; propagation and selection precede that rounding.
+
+The outputs are the retained leaf list, the complete preselection leaf ranking, and the intermediate edges recorded by expanded nodes. The latter are not backward-pruned to the retained leaves. The main ungated variant marks targets supported; unsupported-target rejection therefore requires a separately evaluated gate.
+
+\paragraph{Call-score reuse.}
+Within a fixed backbone scorer, cached entries use the pair of trajectory ID and call ID. Before traversal, the runner groups known target-unit IDs by call and identifies originating calls of units appearing in any visibility list. A target call outside this referenced-call set extracts only its known targets; other calls extract all output units. Their query positions are processed together in one causal forward pass, and per-output-unit source-score maps are retained on CPU. Later queries use these maps, not persistent Transformer K/V tensors. The cache is reset for each dataset unless an explicit intermediate-cache inheritance option is used; that option excludes target calls when reusing scores for a modified-target variant.
+
+The layer loop computes selected Q/K at each selected layer and does not execute the full transformer block at the deepest selected layer or any subsequent layer. This early termination accelerates attribution extraction from recorded text rather than agent text generation. The delivery-time replay benchmark takes historical-call score maps from a completed shared-extraction pass, recomputes delivery-call scores, and measures the subsequent forest lookup. Its latency is conditional on precomputed history; no live tool-execution scheduler is established by this replay.
+
+\subsection{Notation}
+\label{mf:app:notation}
+\begin{table}[t]
+\centering
+\mftablestyle\begin{tabular}{p{0.31\linewidth}p{0.60\linewidth}}
+\toprule
+\rowcolor{gray!15}
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\mathcal{T}$, $\mathcal{C}$ & Logged trajectory; target set \\
+$d_t$, $\mathcal{V}_t$, $\mathcal{O}_t$ & Recorded call; ordered visible inputs and outputs \\
+$\kappa(u)$, $\mathcal{S}$ & Producing call of an intermediate output; original-source candidates \\
+$\mathcal{L}_c$, $\mathcal{G}_c$ & Selected source leaves; explored dependency graph for target $c$ \\
+$\mathcal{U}_c$, $\mathcal{E}_c$ & Encountered graph units; explored dependency edges \\
+$x_n^{(v)}$, $y_n$, $I_n$ & Calibration prompt, continuation, target interval \\
+$W_h$, $g_{n,h}^{(v)}$ & Head output-projection block; target-loss gradient \\
+$\Phi_h^{(v)}$, $\Delta_h$ & Signed head score; full-minus-no-gold difference \\
+$\mathcal{H}^{\star}$, $\alpha_h$ & Selected head set; normalized frozen weight \\
+$Q_d$, $S_d$ & Probe-call prediction queries; source columns \\
+$u$, $v$, $s$ & Expanded output unit; candidate source; leaf \\
+$Q_u$, $K_v$ & Output prediction positions; source-token interval \\
+$r(v\mid u)$ & Weighted local source score \\
+$\mathcal{N}(u)$, $w(v\mid u)$ & Retained local candidates; normalized edge weight \\
+$m$, $m_{u\rightarrow v}$ & Incoming expansion mass; outgoing branch contribution \\
+$\mathcal{A}(c,s)$, $m_a$ & Actual leaf-arrival events; their masses \\
+$S(s\mid c)$ & Sum of masses reaching source leaf $s$ \\
+$X_d$, $\mathcal{U}_d$, $R_d$ & Recorded call sequence; extracted output queries; reusable source-score map \\
+$\ell(h)$, $\ell_{\star}$ & Head layer index; deepest selected layer \\
+$\mathcal{D}_{\mathrm{req}}$ & Calls accessed by the target forests \\
+$F_d$, $G_c$, $C_{\mathrm{trace}}$ & Call-extraction work; target-traversal work; their total \\
+\bottomrule
+\end{tabular}
+\caption{Notation for the implemented calibration, extraction, and tracing stages.}
+\label{mf:tab:notation}
+\end{table}
+
+\section{Additional Results}
+\label{mf:app:reported-results}
+
+Table~\ref{tab:main-six-subset} retains the original six-subset comparison, including DCC and the six-subset Macro F1, alongside the task-level main table. Table~\ref{tab:cross-model-full} gives the eight-backbone results under that six-subset protocol. Table~\ref{tab:downstream-full} reports the breakdown of the separate 94-trajectory failure-localization study. Runtime over the 650-target workload, source-recovery populations, and downstream judge cost retain their respective scopes.
+
+\begin{table*}[t]
+\centering
+\mftablestyle
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\multicolumn{10}{c}{\textbf{(a) Qwen2.5-7B-Instruct}} \\
+\rowcolor{gray!15}
+\textbf{Method} & \textbf{GenMem-b} & \textbf{DR2} & \textbf{Wide} & \textbf{Failure} & \textbf{DCC} & \textbf{Dialogue} & \textbf{Macro F1 $\uparrow$} & \textbf{Min. $\downarrow$} & \textbf{GiB $\downarrow$} \\
+\midrule
+\multicolumn{10}{l}{\textit{Direct baseline application}} \\
+BM25 & 42.63 & 35.73 & 38.51 & 28.21 & 28.17 & 32.55 & 34.30 & \textbf{0.4} & -- \\
+Bespoke-MiniCheck-7B & 26.28 & 16.14 & 47.75 & 20.89 & 5.08 & 24.22 & 23.39 & 52.2 & 69.8 \\
+DFAMS & 34.92 & 29.94 & 29.92 & 25.16 & 17.10 & 25.41 & 27.08 & 36.2 & \underline{24.4} \\
+ContextCite & 29.70 & 36.85 & 30.18 & 25.51 & 23.95 & 31.77 & 29.66 & 486.4 & 32.0 \\
+AT2 & 43.70 & 44.71 & 37.71 & 34.30 & 30.04 & 37.84 & 38.05 & 84.1 & \textbf{23.8} \\
+FlashTrace & 41.72 & 42.71 & 38.67 & 39.99 & 31.81 & 46.65 & 40.26 & 216.7 & 38.8 \\
+\midrule
+\multicolumn{10}{l}{\textit{Baseline + provenance forest}} \\
+BM25 + Forest & 44.85 & 42.63 & 46.63 & 31.17 & 28.71 & 27.52 & 36.92 & \textbf{0.4} & -- \\
+FlashTrace + Forest & 44.55 & 61.49 & 47.69 & \underline{43.48} & \underline{31.90} & \underline{53.52} & 47.10 & 216.7 & 38.8 \\
+AT2 + Forest & \underline{48.29} & \textbf{64.51} & \textbf{72.23} & 43.32 & 29.99 & 51.66 & \underline{51.67} & 84.1 & \textbf{23.8} \\
+\midrule
+\multicolumn{10}{l}{\textit{MemoryFlow}} \\
+\M & \textbf{50.78} & \underline{63.26} & \underline{69.76} & \textbf{51.47} & \textbf{35.30} & \textbf{72.93} & \textbf{57.25} & \underline{30.2} & \textbf{23.8} \\
+\midrule
+\multicolumn{10}{c}{\textbf{(b) Qwen3-8B}} \\
+\rowcolor{gray!15}
+\textbf{Method} & \textbf{GenMem-b} & \textbf{DR2} & \textbf{Wide} & \textbf{Failure} & \textbf{DCC} & \textbf{Dialogue} & \textbf{Macro F1 $\uparrow$} & \textbf{Hop F1 $\uparrow$} & \textbf{GiB $\downarrow$} \\
+\midrule
+FlashTrace & 43.82 & 42.81 & 38.16 & 41.37 & \underline{33.66} & 43.28 & 40.52 & -- & \underline{41.5} \\
+FlashTrace + Forest & \underline{46.53} & \underline{59.32} & \underline{46.27} & \textbf{46.49} & 33.39 & \underline{52.65} & \underline{47.44} & \underline{15.92} & \underline{41.5} \\
+\M & \textbf{50.24} & \textbf{63.28} & \textbf{67.62} & \underline{46.30} & \textbf{36.00} & \textbf{61.60} & \textbf{54.17} & \textbf{26.95} & \textbf{22.3} \\
+\bottomrule
+\end{tabular}}
+\caption{Supplementary six-subset comparison. GenMem-b uses 49 blind targets; other subsets are complete. Source F1 excludes unsupported targets; Macro F1 averages the six subset scores. Panel (a) reports 650-target runtime in minutes; panel (b), Hop F1. Memory is GiB.}
+\label{tab:main-six-subset}
+
+
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\mftablestyle
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Model} & \textbf{GenMem} & \textbf{DR2} & \textbf{Wide} & \textbf{Failure} & \textbf{DCC} & \textbf{Dialogue} & \textbf{Macro F1 $\uparrow$} & \textbf{Hop F1 $\uparrow$} & \textbf{Min. $\downarrow$} & \textbf{Skip (\%)} \\
+\midrule
+Llama-3.1-8B-Instruct & \textbf{52.57} & 61.88 & \underline{72.51} & \underline{50.38} & \textbf{39.37} & 71.98 & \textbf{58.12} & \underline{29.43} & \underline{20.6} & 46.9 \\
+Gemma-3-12B-it (global) & \underline{51.38} & 61.18 & \textbf{72.63} & 47.23 & \underline{37.54} & \textbf{76.63} & \underline{57.77} & \textbf{29.90} & 71.5 & 37.5 \\
+Qwen2.5-7B-Instruct & 50.78 & 63.26 & 69.76 & \textbf{51.47} & 35.30 & \underline{72.93} & 57.25 & 28.32 & 30.2 & 17.9 \\
+Qwen2.5-1.5B-Instruct & 50.64 & 59.53 & 67.35 & 48.09 & 34.43 & 68.32 & 54.73 & 26.86 & \textbf{10.2} & 21.4 \\
+Qwen3-8B & 50.24 & \underline{63.28} & 67.62 & 46.30 & 36.00 & 61.60 & 54.17 & 26.95 & 39.5 & 16.7 \\
+Qwen3-14B & 49.63 & \textbf{64.68} & 66.16 & 46.90 & 35.37 & 62.30 & 54.17 & 26.74 & 50.0 & 35.0 \\
+Qwen3-4B & 46.93 & 61.90 & 65.58 & 44.19 & 34.09 & 60.75 & 52.24 & 25.59 & 21.9 & 38.9 \\
+Mistral-Nemo-12B & 47.66 & 58.51 & 66.61 & 45.00 & 33.01 & 49.50 & 50.05 & 24.52 & 29.3 & 57.5 \\
+\midrule
+Gemma-3-12B (unfiltered) & 17.23 & 2.06 & 17.49 & 25.34 & 8.52 & 6.94 & 12.93 & 7.09 & 45.0 & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Six-subset results across eight backbones. Runtime covers 650 targets; Skip reports the descriptive percentage of top layers bypassed. The unfiltered Gemma row is an unranked architecture ablation.}
+\label{tab:cross-model-full}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\mftablestyle
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Input} & \textbf{$\pm3$ $\uparrow$} & \textbf{MAE $\downarrow$} & \textbf{SWE $\pm3$ $\uparrow$} & \textbf{SWE MAE $\downarrow$} & \textbf{Text $\pm3$ $\uparrow$} & \textbf{Text MAE $\downarrow$} & \textbf{Tokens $\downarrow$} & \textbf{$\Delta$ (\%) $\downarrow$} & \textbf{Time (s) $\downarrow$} & \textbf{Speedup ($\times$) $\uparrow$} \\
+\midrule
+Full trajectory & \textbf{58.5} & \underline{6.28} & 29.6 & 13.41 & \underline{55.9} & 6.27 & 18,285 & 0 & 468.8 & 1.00 \\
+Recency & 41.5 & 6.91 & \underline{33.3} & \underline{10.48} & 49.2 & 6.39 & \textbf{5,415} & \textbf{-70.4} & \textbf{74.3} & \textbf{6.31} \\
+BM25 subtree & 45.7 & 8.46 & 18.5 & 19.00 & 40.7 & 7.49 & 10,210 & -44.2 & 191.2 & 2.45 \\
+AT2 subtree & 45.7 & 7.14 & 22.2 & 15.78 & 49.2 & \underline{5.71} & \underline{8,335} & \underline{-54.4} & \underline{133.8} & \underline{3.50} \\
+\textbf{\M\ adapter} & \underline{54.3} & \textbf{5.46} & \textbf{44.4} & \textbf{9.52} & \textbf{62.7} & \textbf{4.46} & 8,794 & -51.9 & 138.4 & 3.39 \\
+\bottomrule
+\end{tabular}}
+\caption{Failure-localization breakdown. SWE denotes SWE-Pro; Text denotes 59 text-ending trajectories. Accuracy is a percentage, and MAE measures steps. Token change is relative to full input; step and token compression rates differ.}
+\label{tab:downstream-full}
+\end{table*}
+
+
+\section{The Use of Large Language Models}
+\label{mf:app:llm-use}
+\paragraph{Research computation.}
+The evaluated backbones provide internal attention signals for provenance extraction. MiniCheck is used in support-checking comparisons and the optional support gate; a fixed Qwen3-14B judge is used for the downstream failure-localization study. These research roles are separate from assistance with preparing the manuscript and code.
+
+\paragraph{Writing and figure assistance.}
+LLM-based tools assisted manuscript drafting, language editing, English--Chinese translation, literature discovery, and figure-layout suggestions.
+
+\paragraph{Code assistance.}
+LLM-based tools also assisted code drafting and revision, including utilities for analysis, plotting, and manuscript preparation. The authors remain responsible for the scientific claims, references, code, and final manuscript.

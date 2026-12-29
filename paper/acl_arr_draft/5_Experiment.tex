@@ -1,0 +1,183 @@
+\section{Experiments}
+\label{sec:experiments}
+We evaluate \M\ through three research questions:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=2pt]
+\item \textbf{RQ1:} How effectively does \M\ recover sources and intermediate paths across calls and model families?
+\item \textbf{RQ2:} How do counterfactual head selection, role filtering, and forest construction affect tracing quality?
+\item \textbf{RQ3:} How do sparse extraction, shared prefill, and cached-history replay affect multi-target cost?
+\end{itemize}
+Downstream failure localization further tests the utility of the recovered structure.
+
+\subsection{Experimental Setup}
+\textbf{\ding{182} Evaluation Benchmarks.}
+We evaluate \M\ on nine task splits spanning \emph{search/research} (QA, Deep Research, and Wide Search), \emph{multi-turn research} (DeepResearchBench and BrowseComp-Plus), and \emph{failed executions} (SWE-agent, SWE-bench Pro, $\tau^2$, and TheAgentCompany). DCC provides supplementary rule-following coverage. Dataset descriptions and trajectory statistics are given in Appendix~\ref{sec:benchmark}.
+\textbf{\ding{183} Calibration Data.}
+Main Qwen2.5-7B head selection uses 46 supported targets from 18 GenMem probe trajectories while keeping backbone weights fixed. Calibration and evaluation splits are detailed in Appendix~\ref{mf:app:splits}.
+\textbf{\ding{184} Backbone Models.}
+Main comparisons use Qwen2.5-7B-Instruct and Qwen3-8B. Supplementary evaluation covers eight backbones from five families, ranging from 1.5B to 14B parameters.
+\textbf{\ding{185} Baselines.}
+We compare BM25, MiniCheck, DFAMS, ContextCite, AT2, and FlashTrace, together with forest-adapted BM25, AT2, and FlashTrace. Baseline descriptions and adaptation rules appear in Appendix~\ref{mf:app:baselines}.
+\textbf{\ding{186} Evaluation Metrics.}
+We report source F1 and C@10 on supported targets, and Hop F1 and PathC on supported targets with intermediate labels. Unsupported rejection is scored separately; runtime and peak memory measure cost. Metric definitions and evaluation populations are provided in Appendix~\ref{mf:app:evaluation}. Bold and underline mark the best and second-best reported scores, with ties sharing marks; -- denotes unreported results.
+\textbf{\ding{187} Implementation Details.}
+For the main Qwen runs, recorded calls are replayed in BF16 using PyTorch and HuggingFace Transformers. The five-head scorer processes known queries together and reuses call-level score maps during tracing. Tracing configurations and execution details are given in Appendix~\ref{mf:app:implementation}.
+
+\subsection{Main Result Analysis (RQ1)}
+To address \textbf{RQ1}, we compare source recovery across application settings and backbones, then examine intermediate dependencies.
+\begin{table*}[t]
+\centering
+\mftablestyle
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|rrr|rr|rrrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Method} & \multicolumn{3}{c|}{\textbf{Search / Research}} & \multicolumn{2}{c|}{\textbf{Multi-turn}} & \multicolumn{4}{c}{\textbf{Failure Attribution}} \\
+\rowcolor{gray!15}
+ & \textbf{QA} & \textbf{Deep Res.} & \textbf{Wide Search} & \textbf{DRBench} & \textbf{BC-Plus} & \textbf{SWE-agent} & \textbf{SWE-Pro} & \textbf{$\tau^2$} & \textbf{TAC} \\
+\midrule
+\multicolumn{10}{c}{\textit{Qwen2.5-7B-Instruct}} \\
+\midrule
+BM25 & 42.63 & 35.73 & 38.51 & 30.89 & 40.98 & 28.91 & 22.23 & 25.67 & 35.72 \\
+MiniCheck & 26.28 & 16.14 & 47.75 & 27.98 & 5.13 & 32.64 & 8.10 & 11.11 & 32.38 \\
+DFAMS & 34.92 & 29.94 & 29.92 & 24.82 & 28.42 & 24.21 & 14.68 & 26.94 & 31.88 \\
+ContextCite & 29.70 & 36.85 & 30.18 & 28.42 & 48.76 & 33.87 & 11.41 & 25.10 & 28.49 \\
+AT2 & 43.70 & 44.71 & 37.71 & 33.21 & 61.31 & 35.90 & 22.49 & 40.06 & 33.91 \\
+FlashTrace & 41.72 & 42.71 & 38.67 & 45.65 & 51.75 & 42.36 & 30.80 & 40.87 & 43.51 \\
+BM25 + Forest & 44.85 & 42.63 & 46.63 & 24.63 & 42.20 & 32.53 & 20.94 & 28.62 & 41.35 \\
+FlashTrace + Forest & 44.55 & 61.49 & 47.69 & \underline{54.65} & 47.78 & 48.97 & \underline{31.08} & 39.45 & \underline{53.13} \\
+AT2 + Forest & \underline{48.29} & \textbf{64.51} & \textbf{72.23} & 49.23 & \underline{64.00} & \underline{53.96} & 20.24 & \underline{44.14} & 49.29 \\
+\textbf{\M} & \textbf{50.78} & \underline{63.26} & \underline{69.76} & \textbf{73.02} & \textbf{72.45} & \textbf{59.71} & \textbf{40.04} & \textbf{47.19} & \textbf{57.88} \\
+\midrule
+\multicolumn{10}{c}{\textit{Qwen3-8B}} \\
+\midrule
+BM25 & 42.63 & 35.73 & 38.51 & \underline{30.89} & 40.98 & 28.91 & \underline{22.23} & 25.67 & 35.72 \\
+MiniCheck & 26.28 & 16.14 & \underline{47.75} & 27.98 & 5.13 & \underline{32.64} & 8.10 & 11.11 & 32.38 \\
+DFAMS & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+ContextCite & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+AT2 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+FlashTrace & 43.82 & 42.81 & 38.16 & -- & -- & -- & -- & -- & -- \\
+BM25 + Forest & 44.85 & 42.63 & 46.63 & 24.63 & \underline{42.20} & 32.53 & 20.94 & \underline{28.62} & \underline{41.35} \\
+FlashTrace + Forest & \underline{46.53} & \underline{59.32} & 46.27 & -- & -- & -- & -- & -- & -- \\
+AT2 + Forest & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\textbf{\M} & \textbf{50.24} & \textbf{63.28} & \textbf{67.62} & \textbf{61.67} & \textbf{61.22} & \textbf{54.53} & \textbf{36.68} & \textbf{39.50} & \textbf{54.80} \\
+\bottomrule
+\end{tabular}}
+\caption{Source recovery (F1, \%) across nine tasks with Qwen2.5-7B and Qwen3-8B. DRBench, BC-Plus, and TAC abbreviate DeepResearchBench, BrowseComp-Plus, and TheAgentCompany.}
+\label{tab:main}
+\label{tab:main-qwen25}
+\label{tab:main-qwen3}
+\end{table*}
+
+
+\textbf{\ding{182} Comparison with Baselines.}
+\M\ achieves the highest source F1 on seven of nine tasks with Qwen2.5-7B (Table~\ref{tab:main}). On multi-turn DeepResearchBench, it reaches 73.02 F1 against 54.65 for the strongest baseline, FlashTrace + Forest, an 18.37-point gain. SWE-bench Pro improves by 8.96 points over the same baseline (40.04 vs.\ 31.08). These gains support tracing evidence through intermediate content reused by later calls. AT2 + Forest remains stronger on Deep Research and Wide Search, making the advantage more pronounced in multi-turn and failed-execution settings than uniformly across search/research tasks.
+
+\textbf{\ding{183} Cross-Call Tracing and Local Attribution.}
+Forest adaptation improves Deep Research F1 from 44.71 to 64.51 for AT2 and from 42.71 to 61.49 for FlashTrace. However, sharing the forest does not make the attribution methods equivalent: on multi-turn BrowseComp-Plus, \M\ reaches 72.45 F1, compared with 64.00 for AT2 + Forest and 47.78 for FlashTrace + Forest. Cross-call structure benefits source recovery, while local scoring remains an important design choice. The component analysis examines these two aspects separately.
+
+\textbf{\ding{184} Intermediate Dependency Recovery.}
+\M\ also improves intermediate-edge recovery. Under the 599-target six-subset protocol including DCC, Qwen3-8B reaches 26.95 Hop F1, compared with 15.92 for FlashTrace + Forest, an 11.03-point gain (Table~\ref{tab:main-six-subset}). Source Macro F1 increases from 47.44 to 54.17. Hop F1 uses only supported targets with intermediate labels. These paired gains extend the benefit from final source-ID matching to recovery of annotated dependencies between intermediate units.
+
+\textbf{\ding{185} Performance Across Backbones.}
+The source-recovery advantage also holds on the three Qwen3-8B search/research tasks with available FlashTrace + Forest comparisons: Deep Research improves from 59.32 to 63.28 F1, and Wide Search from 46.27 to 67.62. Across eight backbones from five families, six-subset Macro F1 ranges from 50.05 to 58.12 (Table~\ref{tab:cross-model-full}). The framework thus supports source recovery across these evaluated model families, with quality varying by backbone.
+
+\subsection{Component Analysis (RQ2)}
+We analyze head selection and forest construction in separate ablation settings, with full-system F1 references of 57.41 and 57.25, respectively.
+\begin{table}[t]
+\centering
+\mftablestyle
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{0.54\linewidth}rrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Variant} & \textbf{F1 $\uparrow$} & \textbf{C@10 $\uparrow$} & \textbf{Hop F1 $\uparrow$} \\
+\midrule
+Random (3 draws) & 30.73 & 33.88 & 16.87 \\
+First-order difference $|g\cdot W|$ & 9.33 & 8.03 & 7.28 \\
+Activation difference (L2) & 12.99 & 12.12 & 6.82 \\
+Activation difference (cosine) & 51.12 & 44.94 & \underline{25.74} \\
+Second-order, no difference & 22.48 & 30.78 & 9.64 \\
+Difference, no $\mathrm{evR}$ & \underline{55.76} & \underline{50.33} & 25.66 \\
+\textbf{\M} & \textbf{57.41} & \textbf{53.19} & \textbf{28.31} \\
+\midrule
+Gold-attention reference & 58.50 & 52.73 & 31.43 \\
+\bottomrule
+\end{tabular}}
+\caption{Five-head selection on Qwen2.5-7B. Random averages three draws; gold attention is an unranked reference.}
+\label{tab:head-selection-ablation}
+\end{table}
+
+
+\textbf{\ding{182} Counterfactual Selection and Role Filtering.}
+With five heads per selector, ordinary second-order ranking reaches 22.48 F1, while counterfactual differencing without role filtering reaches 55.76 (Table~\ref{tab:head-selection-ablation}). Adding the role filter further raises source F1 to 57.41 and Hop F1 from 25.66 to 28.31. Evidence-conditioned ranking provides the larger observed source-recovery gain, and the cross-role constraint adds improvements in both source and intermediate-edge recovery. Together, the two criteria select a more effective sparse scoring configuration.
+
+\begin{table}[t]
+\centering
+\mftablestyle
+\begin{tabular}{lr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Variant} & \textbf{F1 $\uparrow$} \\
+\midrule
+Flat Top-5 & 43.40 \\
+Greedy, k=1 & 52.14 \\
+Wide, no leaf pruning & \underline{52.40} \\
+Decoupled forest & \textbf{57.25} \\
+\bottomrule
+\end{tabular}
+\caption{Forest construction on Qwen2.5-7B using the 650-target collection.}
+\label{tab:forest-ablation}
+\end{table}
+
+\textbf{\ding{183} Decoupled Forest Construction.}
+Flat Top-5 obtains 43.40 F1, and greedy tracing raises it to 52.14 (Table~\ref{tab:forest-ablation}). Wider exploration without leaf pruning reaches 52.40, offering little additional improvement. The decoupled forest instead reaches 57.25, a 4.85-point gain over unpruned exploration. The pattern favors exploring candidate dependencies before selecting source leaves: preserving more branches is useful when followed by a separate decision about the final evidence set.
+
+\textbf{\ding{184} Architecture-Aware Head Eligibility.}
+For Gemma-3-12B, restricting selection to global-attention layers raises six-subset Macro F1 from 12.93 to 57.77, with DR2 increasing from 2.06 to 61.18 (Figure~\ref{fig:system-diagnostics}c). This large change is consistent with an evidence-access bottleneck: role filtering does not remove a head's local-window restriction. Matching candidate eligibility to the attention architecture therefore complements contribution ranking and cross-role probing.
+
+\subsection{System Efficiency (RQ3)}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_system_diagnostics.pdf}
+\caption{Efficiency and architecture diagnostics. (a) Processing time on the fixed workload with all heads, sparse extraction, and shared prefill. (b) Total time across ten reports at one or twenty claims per report, showing two measured endpoints. (c) Gemma-3-12B with and without global-layer filtering. Post-delivery replay with precomputed history is reported separately in the text.}
+\label{fig:system-diagnostics}
+\end{figure*}
+
+\textbf{\ding{182} Sparse Extraction and Shared Prefill.}
+On the fixed workload of 49 trajectories and 124 targets, five-head extraction with early termination reduces processing time from 523.1 to 171.1\,s; shared prefill across known targets further lowers it to 88.7\,s (Figure~\ref{fig:system-diagnostics}a). These are complete-processing times for the same workload. Sparse extraction reduces per-call work by stopping once the deepest selected head's Q/K values are available, while shared prefill avoids repeating context processing for each target.
+
+\textbf{\ding{183} Delivery Replay with Precomputed History.}
+With historical-call source scores precomputed, delivery-call replay and subsequent forest lookup take 56.7\,s. The historical cache comes from a completed extraction pass, and its construction is outside this timer. The measurement is conditional replay latency; it excludes historical-score computation and does not measure a live agent/tool pipeline.
+
+\textbf{\ding{184} Amortization Across Claims.}
+Across ten DR2 reports of approximately 5K--55.7K tokens, increasing from one to twenty claims per report changes total time from 21.82 to 22.90\,s and adds 0.17\,GiB of memory (Figure~\ref{fig:system-diagnostics}b). A twenty-fold increase in targets thus adds 1.08\,s on this workload. Shared context processing amortizes extraction over the known queries within a call. These endpoints concern fixed query batches, not arbitrary queries added after extraction.
+
+\subsection{Downstream Failure Localization}
+\label{mf:downstream}
+\begin{table}[t]
+\centering
+\mftablestyle
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\rowcolor{gray!15}
+\textbf{Input} & \textbf{$\pm3$ (\%) $\uparrow$} & \textbf{MAE $\downarrow$} & \textbf{Tokens $\downarrow$} & \textbf{Time (s) $\downarrow$} \\
+\midrule
+Full trajectory & \textbf{58.5} & \underline{6.28} & 18,285 & 468.8 \\
+Recency & 41.5 & 6.91 & \textbf{5,415} & \textbf{74.3} \\
+BM25 subtree & 45.7 & 8.46 & 10,210 & 191.2 \\
+AT2 subtree & 45.7 & 7.14 & \underline{8,335} & \underline{133.8} \\
+\textbf{\M\ adapter} & \underline{54.3} & \textbf{5.46} & 8,794 & 138.4 \\
+\bottomrule
+\end{tabular}}
+\caption{Failure localization on 94 trajectories using a fixed Qwen3-14B judge. Compressed inputs use a 30\% step budget; $\pm3$ is accuracy within three steps, and MAE measures step distance.}
+\label{tab:downstream}
+\end{table}
+
+On 94 failed Module B trajectories, each compression method starts from the final step and selects history under a 30\% step budget. The same Qwen3-14B judge then localizes the decisive error; full trajectories provide an uncompressed control. Different step lengths yield different token counts under this budget.
+
+\textbf{\ding{182} Provenance-Guided History Selection.}
+Under the 30\% step budget, the \M\ adapter reaches 5.46 step MAE, compared with 6.28 for full input and 6.91 for recency-only selection (Table~\ref{tab:downstream}). Mean input falls from 18,285 to 8,794 tokens, and judge time from 468.8 to 138.4\,s, a $3.39\times$ speedup. Recency retains fewer tokens (5,415) at lower cost but has higher MAE. Provenance-guided selection therefore improves mean localization distance with less input than the full trajectory; the shared step budget permits different token costs across selectors.
+
+\textbf{\ding{183} Near-Hit Accuracy Tradeoffs.}
+Across the full evaluation, accuracy within three steps is 54.3\% for the adapter and 58.5\% for full input. SWE-Pro shows the opposite ordering, at 44.4\% and 29.6\%, respectively (Table~\ref{tab:downstream-full}). Thus, lower cost and mean localization error coexist with task-dependent near-hit accuracy tradeoffs: full input retains the higher aggregate near-hit rate in this study.

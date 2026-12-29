@@ -1,0 +1,126 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{MemoryFlow Overview}
+\M~recovers the original sources of a statement together with the intermediate text through which their information is passed. We represent a recorded trajectory as
+\begin{equation}
+\label{mf:eq:trajectory-definition}
+\mathcal{T}=(d_1,\ldots,d_T),\qquad
+d_t=(\mathcal{V}_t,\mathcal{O}_t),
+\end{equation}
+where $\mathcal{V}_t$ and $\mathcal{O}_t$ are the ordered visible input units and recorded output units of model call $d_t$. Each unit retains its text, role, and ID. IDs link reused text across calls, while $\kappa(u)$ identifies the recorded call that produced an intermediate assistant output $u$. Targets $c\in\mathcal{C}$ are anchored to recorded text spans. Let $\mathcal{S}$ contain the original-source candidates: tool-return and user-query units. The task is
+\begin{equation}
+\label{mf:eq:provenance-output}
+\begin{aligned}
+(\mathcal{L}_c,\mathcal{G}_c)
+&=\operatorname{Trace}_{\theta}(\mathcal{T},c),\\
+\mathcal{L}_c&\subseteq\mathcal{S},\qquad
+\mathcal{G}_c=(\mathcal{U}_c,\mathcal{E}_c).
+\end{aligned}
+\end{equation}
+Here $\mathcal{L}_c$ is the selected source set, and $\mathcal{G}_c$ records explored dependencies. Its nodes $\mathcal{U}_c$ include the target and encountered units; an edge $u\rightarrow v$ follows an output to a visible input in its producing call. Source and dependency recovery are evaluated against recorded support annotations (Appendix~\ref{sec:benchmark}).
+
+As illustrated in Figure~\ref{fig:method-overview}, \M~contains two components. \textbf{\ding{182} Offline Cross-Role Head Selection} compares head contributions before and after evidence removal, then filters for cross-role access, producing a sparse head set $\mathcal{H}^{\star}$ and fusion weights $\alpha_h$. These frozen signals and online local scoring jointly address reliable within-call attribution (\textbf{C1}). \textbf{\ding{183} Online Decoupled Provenance Forest} connects local source links to earlier producing calls and accumulates original-source contributions before final selection, addressing cross-call recovery (\textbf{C2}). Shared extraction reduces repeated processing across known targets and supports the multi-target scale required by C2. Calibration and tracing keep backbone parameters $\theta$ fixed; the following subsections explain the two components and their efficient implementation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/frame.pdf}
+\caption{Overview of \M. Offline evidence-removal calibration and cross-role filtering produce a sparse head set and fusion weights. Online, these signals score local sources; a provenance forest follows intermediate outputs across calls and accumulates original-source contributions before source selection. The output also retains explored dependency edges. Call-level score reuse and early termination reduce repeated extraction.}
+\label{fig:method-overview}
+\end{figure*}
+
+\subsection{Offline Cross-Role Head Selection}
+\label{mf:head-selection}
+To address \textbf{C1}, we seek heads whose contributions respond to source evidence and whose attention reaches beyond assistant history. These requirements motivate two steps: evidence-dependent contribution estimation and cross-role filtering. Their output is a frozen scoring configuration for online tracing.
+
+\paragraph{Paired evidence calibration.}
+For calibration target $n$, let $x_n$ be its recorded prompt, $y_n$ the logged continuation, and $I_n=[a_n,b_n)$ the target token span. We retain $x_n^{\mathrm{full}}=x_n$ and construct $x_n^{\mathrm{ng}}$ by deleting prompt token spans matched to annotated evidence. Both conditions teacher-force the same continuation, including the prefix before the target. The target-span objective is
+\begin{equation}
+\label{mf:eq:calibration-loss}
+\ell_n^{(v)}=-\frac{1}{|I_n|}\sum_{j\in I_n}
+\log p_\theta(y_{n,j}\mid x_n^{(v)},y_{n,<j}),
+\end{equation}
+where $v\in\{\mathrm{full},\mathrm{ng}\}$. This fixes the statement being explained while changing the available prompt evidence.
+
+\paragraph{Evidence-dependent contributions.}
+We estimate each head's contribution to this objective using the head-summed block-Fisher Model Shapley approximation~\citep{xu2025modelshapley}. Let $W_h$ be a query head's output-projection block, $g_{n,h}^{(v)}=\nabla_{W_h}\ell_n^{(v)}$, and $s_{n,h}^{(v)}=\langle g_{n,h}^{(v)},W_h\rangle$. Equal averaging over $N$ calibration targets gives
+\begin{equation}
+\label{mf:eq:head-contribution}
+\Phi_h^{(v)}=-\frac1N\sum_{n=1}^{N}
+\left[s_{n,h}^{(v)}+\frac12\big(s_{n,h}^{(v)}\big)^2\right].
+\end{equation}
+Rather than ranking heads by their contribution in either condition alone, we compare the paired signed scores:
+\begin{equation}
+\label{mf:eq:shapley-difference}
+\Delta_h=\Phi_h^{(\mathrm{full})}-\Phi_h^{(\mathrm{ng})}.
+\end{equation}
+The difference contrasts target-loss sensitivity under complete and evidence-removed prompts, discounting contributions shared across the two conditions. The within-head empirical-Fisher approximation is detailed in Appendix~\ref{mf:app:head-selection}.
+
+\paragraph{Cross-role filtering and fusion.}
+Contribution differences capture sensitivity to evidence removal; a complementary role probe measures where a head attends. For probe call $d$, let $Q_d$ contain predictive positions for all recorded output tokens and $S_d$ the extracted source columns. With $A_h(q,u)$ denoting attention mass summed over source $u$'s token span, define
+\begin{equation}
+\label{mf:eq:evr}
+\operatorname{evR}(h)=
+\frac{\sum_d\sum_{q\in Q_d}\sum_{u\in S_d^{\mathrm{tool+user}}}A_h(q,u)}
+{\sum_d\sum_{q\in Q_d}\sum_{u\in S_d}A_h(q,u)}.
+\end{equation}
+The ratio pools source-column masses before division. We first form a Top-$B$ shortlist by signed $\Delta_h$, then apply positive-score, role-ratio, depth, and applicable architecture constraints. The evaluated configurations retain five heads. Positive differences yield normalized fusion weights $\alpha_h=\Delta_h/\sum_{h'\in\mathcal{H}^{\star}}\Delta_{h'}$. The resulting head set and weights are reused during tracing; probe scopes and model-specific rules appear in Appendix~\ref{mf:app:head-selection}.
+
+\subsection{Online Decoupled Provenance Forest}
+\label{mf:forest}
+The selected heads provide local attribution signals, but an intermediate note can hide several original sources. To address \textbf{C2}, \M~first explores dependencies across calls and then selects sources from the accumulated leaf scores. This decouples intermediate exploration from final source selection, allowing several branches to contribute before the source set is determined.
+
+\paragraph{Local source scoring.}
+For output unit $u\in\mathcal{O}_t$ and visible input $v\in\mathcal{V}_t$, we align their token spans in a canonical replay of the recorded call. Replay applies the backbone's chat template to role-tagged visible text and appends the recorded output. Let $K_v$ be the source span and $Q_u$ the predictive positions immediately preceding $u$'s tokens. The frozen heads and weights give
+\begin{equation}
+\label{mf:eq:local-source-score}
+r(v\mid u)=\frac{1}{|Q_u|}\sum_{q\in Q_u}
+\sum_{h\in\mathcal{H}^{\star}}\alpha_h
+\sum_{k\in K_v}A^{(h)}_{qk},
+\end{equation}
+where $A^{(h)}$ is causal attention over the recorded sequence. Source-token masses are summed without source-length normalization; output prediction positions are averaged. These scores form the local links followed by the forest.
+
+\paragraph{Cross-call dependency exploration.}
+Starting from target mass one, a FIFO queue expands each output toward its visible inputs. Each expansion retains a bounded candidate set $\mathcal{N}(u)$ above a relative score threshold. For positive retained scores and incoming mass $m$, local normalization and propagation are
+\begin{equation}
+\label{mf:eq:branch-propagation}
+\begin{aligned}
+w(v\mid u)&=\frac{r(v\mid u)}{\sum_{z\in\mathcal{N}(u)}r(z\mid u)},\\
+m_{u\rightarrow v}&=m\,w(v\mid u).
+\end{aligned}
+\end{equation}
+Original-source units terminate a branch. An intermediate assistant output continues in its producing call $\kappa(v)$, subject to depth and minimum-mass limits. Thus a dependency on note M can be followed into the call where M was formed from sources A and B. Each intermediate unit expands once, on its first eligible dequeue; later arrivals at an expanded unit are not redistributed. Contributions arriving at the same source leaf are accumulated:
+\begin{equation}
+\label{mf:eq:leaf-aggregation}
+S(s\mid c)=\sum_{a\in\mathcal{A}(c,s)}m_a,
+\end{equation}
+where $\mathcal{A}(c,s)$ contains actual arrival events at source $s$ for target $c$. Exploration limits and degenerate-score fallback are specified in Appendix~\ref{mf:app:algorithm}.
+
+\paragraph{Decoupled source selection.}
+We rank reached leaves by $S(s\mid c)$, then apply a rank cap, a cutoff relative to the highest score, and a cumulative-mass stopping level. The cumulative fraction uses all reached leaf mass, so the cap or cutoff can prevent reaching that level. The selected leaves form $\mathcal{L}_c$; explored local edges remain in $\mathcal{G}_c$. Separating these decisions preserves the exploration record alongside the final source set. Exact settings appear in Appendices~\ref{mf:app:configuration} and~\ref{mf:app:algorithm}. Optional MiniCheck support gating~\citep{tang2024minicheck} is evaluated separately; the main comparison uses the ungated forest.
+
+\subsection{Efficient Shared Extraction}
+\label{mf:reuse}
+Different targets can revisit the same calls even though their forests differ. \M~therefore separates reusable call-level extraction from target-specific traversal, using two implementation strategies.
+
+\noindent\textbf{\ding{182} Call-level Score Reuse.}
+For recorded call sequence $X_d$ and known output-unit queries $\mathcal{U}_d$, one causal forward pass produces
+\begin{equation}
+\label{mf:eq:shared-extraction}
+\begin{aligned}
+R_d &= \operatorname{Extract}(X_d,\mathcal{U}_d;\mathcal{H}^{\star}),\\
+R_d[u,v] &= r(v\mid u),\qquad u\in\mathcal{U}_d.
+\end{aligned}
+\end{equation}
+Calls needed as intermediate contexts extract all output units; terminal target calls can restrict extraction to known targets. These maps are indexed by trajectory and call, so different forests reuse the same source scores. Reuse covers queries extracted for the current batch.
+
+\noindent\textbf{\ding{183} Early Termination.}
+Let $\ell(h)$ be head $h$'s layer index and $\ell_{\star}=\max_{h\in\mathcal{H}^{\star}}\ell(h)$ the deepest selected layer. Extraction executes preceding blocks and obtains the selected Q/K at $\ell_{\star}$, then stops before completing that block. For accessed calls $\mathcal{D}_{\mathrm{req}}$, extraction work $F_d(\mathcal{U}_d,\ell_{\star})$ and per-target traversal work $G_c$ give
+\begin{equation}
+\label{mf:eq:shared-work}
+C_{\mathrm{trace}}=
+\sum_{d\in\mathcal{D}_{\mathrm{req}}}
+F_d(\mathcal{U}_d,\ell_{\star})
++\sum_{c\in\mathcal{C}}G_c.
+\end{equation}
+Extraction is paid once per accessed call, with cost depending on its input and query set; traversal remains target-specific. In delivery-time replay, historical-call scores are already available, and measured latency covers delivery-call extraction and forest lookup. Implementation details are in Appendix~\ref{mf:app:algorithm}.
