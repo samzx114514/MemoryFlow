@@ -1,0 +1,6 @@
+config_id,config_label,prefills,total_tokens,gpu_compute_s,wall_clock_s,post_delivery_wait_s,gpu_speedup_vs_c1,wait_speedup_vs_c1,workload_blind_macro_f1,workload_full_macro_f1,peak_vram_gib
+config1_baseline_full28_784h,"C1: Full-Layer (28L, 784H)",240,2171812,522.08,523.13,523.13,1.00,1.00,61.73,62.15,21.44
+config2_sparse5_l22_noreuse,C2: + Sparse Top-5 Heads (L<=22),234,2255166,166.61,171.11,171.11,3.13,3.06,63.14,64.23,21.35
+config3_prefill_reuse,C3: + Intra-Call Prefill Reuse,126,1205260,88.65,90.94,90.94,5.89,5.75,63.14,64.23,21.35
+config4_workload_batching,C4: + Workload Call Batching,59,1205260,89.23,91.59,91.59,5.85,5.71,63.14,64.23,21.35
+config5_async_pipeline,C5: + Async Inter-Call Pipeline,68,1205260,88.65,56.71,56.71,5.89,9.22,63.14,64.23,21.35

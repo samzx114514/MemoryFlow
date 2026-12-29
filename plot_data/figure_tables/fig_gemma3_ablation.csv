@@ -1,0 +1,8 @@
+subset_key,subset_label,unfiltered_f1,global_only_f1,delta_f1,unfiltered_precision,global_only_precision,unfiltered_recall,global_only_recall,unfiltered_c10,global_only_c10,unfiltered_hop_f1,global_only_hop_f1,unfiltered_path_comp,global_only_path_comp
+genmem_blind,Multi-Hop QA (Blind-49),17.23,51.38,34.15,15.50,48.48,28.30,70.19,15.56,55.56,12.27,28.92,13.33,53.33
+dr2_100,DeepResearch-2 (100),2.06,61.18,59.12,3.11,60.54,2.21,69.35,1.11,52.22,0.99,11.81,1.11,52.22
+widesearch80,WideSearch (80),17.49,72.63,55.14,12.97,66.24,33.78,95.24,32.43,89.19,9.91,51.50,24.32,86.49
+moduleb150,Code/Tool-Use (150),25.34,47.23,21.89,25.50,47.23,34.47,59.78,16.95,36.44,10.43,14.99,11.86,30.51
+modulec120,Agentic RAG (120),8.52,37.54,29.02,9.65,39.42,9.47,42.77,1.92,15.38,6.05,25.11,3.85,25.96
+moduled100,Compaction/State (100),6.94,76.63,69.69,7.65,71.70,8.65,90.59,3.80,75.95,2.91,47.09,3.80,75.95
+macro_6ds_blind,6-Dataset Macro,12.93,57.77,44.84,12.40,55.60,19.48,71.32,11.96,54.12,7.09,29.90,9.71,54.08

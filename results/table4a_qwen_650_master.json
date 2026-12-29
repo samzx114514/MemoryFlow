@@ -1,0 +1,1540 @@
+{
+  "meta": {
+    "benchmark": "MemoryFlow Unified 650-Target 6-Dataset Qwen Scaling (Table 4a)",
+    "datasets_6ds_leak_free": [
+      "genmem_blind",
+      "dr2_100",
+      "widesearch80",
+      "moduleb150",
+      "modulec120",
+      "moduled100"
+    ],
+    "new_300_datasets": [
+      "widesearch80",
+      "modulec120",
+      "moduled100"
+    ],
+    "reused_350_source": "243:/data1/songzhengxing_intern_dccv2/mf_table4a_20261220/scores/",
+    "reference_650_source": "243:/data1/songzhengxing_intern_dccv2/mf_main_350_20261219/scores/full_6paradigm_650_master_scoreboard.json"
+  },
+  "models_new_300_merged_650": {
+    "qwen25_1.5b": {
+      "display_name": "MemoryFlow-Qwen2.5-1.5B",
+      "family": "Qwen2.5",
+      "params_b": 1.5,
+      "architecture": {
+        "num_layers": 28,
+        "num_heads": 12,
+        "num_kv_heads": 2,
+        "gqa_ratio": "6:1",
+        "head_dim": 128,
+        "hidden_size": 1536,
+        "total_heads": 336,
+        "qk_norm": false,
+        "native_max_pos": 32768
+      },
+      "selected_heads": [
+        [
+          16,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          21,
+          11
+        ]
+      ],
+      "selected_weights_raw": [
+        0.04734951510782505,
+        0.034526413828446616,
+        0.03022444556038676,
+        0.02877836566610123,
+        0.0281647565075748
+      ],
+      "oproj_sha256": "c7641626e8e215728a74725c288fb4f76cc24968f8b99ff6cf4b96dc3ed668bf",
+      "matches_243_probe_sha256": true,
+      "runtime_350_sec": 346.74,
+      "runtime_300_sec": 262.93,
+      "runtime_650_sec": 609.67,
+      "peak_vram_650_gib": 7.364,
+      "oom_fallbacks_650": 0,
+      "per_ds_300_meta": {
+        "widesearch80": {
+          "method": "mf_qwen25_1.5b",
+          "dataset": "widesearch80",
+          "heads": [
+            [
+              16,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "head_weights": {
+            "16_2": 0.280103,
+            "8_3": 0.204246,
+            "12_3": 0.178797,
+            "16_4": 0.170242,
+            "21_11": 0.166612
+          },
+          "n_targets": 80,
+          "forward_passes": 116,
+          "total_tokens_processed": 1002833,
+          "yarn_calls": 0,
+          "max_seq_len_seen": 17908,
+          "oom_fallbacks": 0,
+          "load_seconds": 1.689,
+          "runtime_seconds": 20.345,
+          "peak_vram_gib": 3.942
+        },
+        "modulec120": {
+          "method": "mf_qwen25_1.5b",
+          "dataset": "modulec120",
+          "heads": [
+            [
+              16,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "head_weights": {
+            "16_2": 0.280103,
+            "8_3": 0.204246,
+            "12_3": 0.178797,
+            "16_4": 0.170242,
+            "21_11": 0.166612
+          },
+          "n_targets": 120,
+          "forward_passes": 253,
+          "total_tokens_processed": 4507601,
+          "yarn_calls": 12,
+          "max_seq_len_seen": 41732,
+          "oom_fallbacks": 0,
+          "load_seconds": 1.689,
+          "runtime_seconds": 106.34,
+          "peak_vram_gib": 5.351
+        },
+        "moduled100": {
+          "method": "mf_qwen25_1.5b",
+          "dataset": "moduled100",
+          "heads": [
+            [
+              16,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "head_weights": {
+            "16_2": 0.280103,
+            "8_3": 0.204246,
+            "12_3": 0.178797,
+            "16_4": 0.170242,
+            "21_11": 0.166612
+          },
+          "n_targets": 100,
+          "forward_passes": 140,
+          "total_tokens_processed": 4254327,
+          "yarn_calls": 56,
+          "max_seq_len_seen": 75739,
+          "oom_fallbacks": 0,
+          "load_seconds": 1.689,
+          "runtime_seconds": 136.245,
+          "peak_vram_gib": 7.363
+        }
+      },
+      "per_ds": {
+        "forest_nat": {
+          "genmem_blind": {
+            "precision": 47.21,
+            "recall": 70.37,
+            "f1": 50.64,
+            "avg_pred": 3.69,
+            "c5": 51.11,
+            "c10": 51.11,
+            "c10_1s": 100.0,
+            "c10_2s": 50.0,
+            "c10_3ps": 16.67,
+            "hop_f1": 29.77,
+            "path_comp": 51.11
+          },
+          "genmem100": {
+            "precision": 47.52,
+            "recall": 71.47,
+            "f1": 51.5,
+            "avg_pred": 3.79,
+            "c5": 52.75,
+            "c10": 53.85,
+            "c10_1s": 100.0,
+            "c10_2s": 54.29,
+            "c10_3ps": 16.13,
+            "hop_f1": 30.63,
+            "path_comp": 50.55
+          },
+          "dr2_100": {
+            "precision": 59.65,
+            "recall": 66.93,
+            "f1": 59.53,
+            "avg_pred": 3.91,
+            "c5": 51.11,
+            "c10": 51.11,
+            "c10_1s": 100.0,
+            "c10_2s": 51.43,
+            "c10_3ps": 10.0,
+            "hop_f1": 9.6,
+            "path_comp": 50.0
+          },
+          "moduleb150": {
+            "precision": 48.62,
+            "recall": 62.43,
+            "f1": 48.09,
+            "avg_pred": 4.42,
+            "c5": 38.98,
+            "c10": 39.83,
+            "c10_1s": 96.55,
+            "c10_2s": 53.57,
+            "c10_3ps": 6.56,
+            "hop_f1": 12.55,
+            "path_comp": 29.66
+          },
+          "widesearch80": {
+            "precision": 58.53,
+            "recall": 95.05,
+            "f1": 68.08,
+            "avg_pred": 2.65,
+            "c5": 89.19,
+            "c10": 89.19,
+            "c10_1s": 100.0,
+            "c10_2s": 62.5,
+            "c10_3ps": 0.0,
+            "hop_f1": 53.47,
+            "path_comp": 86.49
+          },
+          "modulec120": {
+            "precision": 36.71,
+            "recall": 37.44,
+            "f1": 33.96,
+            "avg_pred": 4.46,
+            "c5": 9.62,
+            "c10": 11.54,
+            "c10_1s": 33.33,
+            "c10_2s": 33.33,
+            "c10_3ps": 6.98,
+            "hop_f1": 19.29,
+            "path_comp": 19.23
+          },
+          "moduled100": {
+            "precision": 62.77,
+            "recall": 87.07,
+            "f1": 68.1,
+            "avg_pred": 4.19,
+            "c5": 65.82,
+            "c10": 70.89,
+            "c10_1s": 100.0,
+            "c10_2s": 96.0,
+            "c10_3ps": 35.29,
+            "hop_f1": 36.49,
+            "path_comp": 69.62
+          }
+        },
+        "flat_top5": {
+          "genmem_blind": {
+            "precision": 34.22,
+            "recall": 81.15,
+            "f1": 45.93,
+            "avg_pred": 5.0,
+            "c5": 62.22,
+            "c10": 62.22,
+            "c10_1s": 100.0,
+            "c10_2s": 64.29,
+            "c10_3ps": 33.33,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 32.09,
+            "recall": 78.31,
+            "f1": 43.28,
+            "avg_pred": 5.0,
+            "c5": 59.34,
+            "c10": 59.34,
+            "c10_1s": 100.0,
+            "c10_2s": 60.0,
+            "c10_3ps": 25.81,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 37.56,
+            "recall": 82.04,
+            "f1": 47.38,
+            "avg_pred": 5.0,
+            "c5": 72.22,
+            "c10": 72.22,
+            "c10_1s": 96.0,
+            "c10_2s": 88.57,
+            "c10_3ps": 33.33,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 32.75,
+            "recall": 68.27,
+            "f1": 40.81,
+            "avg_pred": 4.99,
+            "c5": 47.46,
+            "c10": 47.46,
+            "c10_1s": 96.55,
+            "c10_2s": 71.43,
+            "c10_3ps": 13.11,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 25.41,
+            "recall": 97.3,
+            "f1": 39.35,
+            "avg_pred": 5.0,
+            "c5": 94.59,
+            "c10": 94.59,
+            "c10_1s": 100.0,
+            "c10_2s": 75.0,
+            "c10_3ps": 100.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 35.77,
+            "recall": 40.6,
+            "f1": 34.84,
+            "avg_pred": 5.0,
+            "c5": 14.42,
+            "c10": 14.42,
+            "c10_1s": 66.67,
+            "c10_2s": 53.33,
+            "c10_3ps": 5.81,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 38.73,
+            "recall": 86.05,
+            "f1": 50.55,
+            "avg_pred": 5.0,
+            "c5": 69.62,
+            "c10": 69.62,
+            "c10_1s": 100.0,
+            "c10_2s": 88.0,
+            "c10_3ps": 38.24,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        },
+        "flat_top10": {
+          "genmem_blind": {
+            "precision": 19.78,
+            "recall": 89.04,
+            "f1": 31.44,
+            "avg_pred": 10.0,
+            "c5": 62.22,
+            "c10": 77.78,
+            "c10_1s": 100.0,
+            "c10_2s": 92.86,
+            "c10_3ps": 50.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 18.57,
+            "recall": 86.13,
+            "f1": 29.57,
+            "avg_pred": 10.0,
+            "c5": 59.34,
+            "c10": 72.53,
+            "c10_1s": 100.0,
+            "c10_2s": 80.0,
+            "c10_3ps": 41.94,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 21.33,
+            "recall": 86.31,
+            "f1": 31.68,
+            "avg_pred": 10.0,
+            "c5": 72.22,
+            "c10": 75.56,
+            "c10_1s": 96.0,
+            "c10_2s": 91.43,
+            "c10_3ps": 40.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 20.3,
+            "recall": 77.56,
+            "f1": 30.02,
+            "avg_pred": 9.95,
+            "c5": 47.46,
+            "c10": 56.78,
+            "c10_1s": 100.0,
+            "c10_2s": 82.14,
+            "c10_3ps": 24.59,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 14.59,
+            "recall": 99.61,
+            "f1": 24.34,
+            "avg_pred": 10.0,
+            "c5": 94.59,
+            "c10": 100.0,
+            "c10_1s": 100.0,
+            "c10_2s": 100.0,
+            "c10_3ps": 100.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 27.02,
+            "recall": 56.04,
+            "f1": 33.66,
+            "avg_pred": 10.0,
+            "c5": 14.42,
+            "c10": 25.0,
+            "c10_1s": 66.67,
+            "c10_2s": 80.0,
+            "c10_3ps": 13.95,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 22.41,
+            "recall": 94.68,
+            "f1": 34.8,
+            "avg_pred": 10.0,
+            "c5": 69.62,
+            "c10": 86.08,
+            "c10_1s": 100.0,
+            "c10_2s": 92.0,
+            "c10_3ps": 73.53,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        }
+      },
+      "macro_6ds": {
+        "forest_nat": {
+          "f1": 54.7333,
+          "precision": 52.2483,
+          "recall": 69.8817,
+          "c5": 50.9717,
+          "c10": 52.2783,
+          "c10_1s": 88.3133,
+          "c10_2s": 57.805,
+          "c10_3ps": 12.5833,
+          "avg_pred": 3.8867,
+          "hop_f1": 26.8617,
+          "path_comp": 51.0183
+        },
+        "flat_top5": {
+          "f1": 43.1433,
+          "precision": 34.0733,
+          "recall": 75.9017,
+          "c5": 60.0883,
+          "c10": 60.0883,
+          "c10_1s": 93.2033,
+          "c10_2s": 73.4367,
+          "c10_3ps": 37.3033,
+          "avg_pred": 4.9983,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        },
+        "flat_top10": {
+          "f1": 30.99,
+          "precision": 20.905,
+          "recall": 83.8733,
+          "c5": 60.0883,
+          "c10": 70.2,
+          "c10_1s": 93.7783,
+          "c10_2s": 89.7383,
+          "c10_3ps": 50.345,
+          "avg_pred": 9.9917,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        }
+      }
+    },
+    "qwen3_4b": {
+      "display_name": "MemoryFlow-Qwen3-4B",
+      "family": "Qwen3",
+      "params_b": 4.0,
+      "architecture": {
+        "num_layers": 36,
+        "num_heads": 32,
+        "num_kv_heads": 8,
+        "gqa_ratio": "4:1",
+        "head_dim": 128,
+        "hidden_size": 2560,
+        "total_heads": 1152,
+        "qk_norm": true,
+        "native_max_pos": 40960
+      },
+      "selected_heads": [
+        [
+          17,
+          7
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          19,
+          27
+        ]
+      ],
+      "selected_weights_raw": [
+        0.05402100639850285,
+        0.047298552172515836,
+        0.043488702743189264,
+        0.04271452040919524,
+        0.04095251398729124
+      ],
+      "oproj_sha256": "54cc1b3df0068f9b52566e6c6752d7efe204f2ca6d31edd2c00b807e018035a5",
+      "matches_243_probe_sha256": true,
+      "runtime_350_sec": 739.28,
+      "runtime_300_sec": 577.27,
+      "runtime_650_sec": 1316.55,
+      "peak_vram_650_gib": 12.782,
+      "oom_fallbacks_650": 0,
+      "per_ds_300_meta": {
+        "widesearch80": {
+          "method": "mf_qwen3_4b",
+          "dataset": "widesearch80",
+          "heads": [
+            [
+              17,
+              7
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              19,
+              27
+            ]
+          ],
+          "head_weights": {
+            "17_7": 0.236441,
+            "19_24": 0.207018,
+            "15_9": 0.190343,
+            "21_11": 0.186955,
+            "19_27": 0.179243
+          },
+          "n_targets": 80,
+          "forward_passes": 116,
+          "total_tokens_processed": 1011843,
+          "yarn_calls": 0,
+          "max_seq_len_seen": 17887,
+          "oom_fallbacks": 0,
+          "load_seconds": 3.922,
+          "runtime_seconds": 41.221,
+          "peak_vram_gib": 8.737
+        },
+        "modulec120": {
+          "method": "mf_qwen3_4b",
+          "dataset": "modulec120",
+          "heads": [
+            [
+              17,
+              7
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              19,
+              27
+            ]
+          ],
+          "head_weights": {
+            "17_7": 0.236441,
+            "19_24": 0.207018,
+            "15_9": 0.190343,
+            "21_11": 0.186955,
+            "19_27": 0.179243
+          },
+          "n_targets": 120,
+          "forward_passes": 247,
+          "total_tokens_processed": 4372800,
+          "yarn_calls": 2,
+          "max_seq_len_seen": 41711,
+          "oom_fallbacks": 0,
+          "load_seconds": 3.922,
+          "runtime_seconds": 225.008,
+          "peak_vram_gib": 10.385
+        },
+        "moduled100": {
+          "method": "mf_qwen3_4b",
+          "dataset": "moduled100",
+          "heads": [
+            [
+              17,
+              7
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              19,
+              27
+            ]
+          ],
+          "head_weights": {
+            "17_7": 0.236441,
+            "19_24": 0.207018,
+            "15_9": 0.190343,
+            "21_11": 0.186955,
+            "19_27": 0.179243
+          },
+          "n_targets": 100,
+          "forward_passes": 143,
+          "total_tokens_processed": 4474290,
+          "yarn_calls": 43,
+          "max_seq_len_seen": 75718,
+          "oom_fallbacks": 0,
+          "load_seconds": 3.922,
+          "runtime_seconds": 311.037,
+          "peak_vram_gib": 12.737
+        }
+      },
+      "per_ds": {
+        "forest_nat": {
+          "genmem_blind": {
+            "precision": 41.44,
+            "recall": 72.04,
+            "f1": 46.93,
+            "avg_pred": 4.31,
+            "c5": 51.11,
+            "c10": 55.56,
+            "c10_1s": 100.0,
+            "c10_2s": 50.0,
+            "c10_3ps": 27.78,
+            "hop_f1": 28.39,
+            "path_comp": 57.78
+          },
+          "genmem100": {
+            "precision": 44.58,
+            "recall": 72.01,
+            "f1": 49.06,
+            "avg_pred": 4.09,
+            "c5": 51.65,
+            "c10": 54.95,
+            "c10_1s": 100.0,
+            "c10_2s": 51.43,
+            "c10_3ps": 22.58,
+            "hop_f1": 29.86,
+            "path_comp": 53.85
+          },
+          "dr2_100": {
+            "precision": 61.05,
+            "recall": 72.89,
+            "f1": 61.9,
+            "avg_pred": 4.27,
+            "c5": 54.44,
+            "c10": 55.56,
+            "c10_1s": 100.0,
+            "c10_2s": 62.86,
+            "c10_3ps": 10.0,
+            "hop_f1": 10.22,
+            "path_comp": 54.44
+          },
+          "moduleb150": {
+            "precision": 42.71,
+            "recall": 62.07,
+            "f1": 44.19,
+            "avg_pred": 4.64,
+            "c5": 38.14,
+            "c10": 40.68,
+            "c10_1s": 100.0,
+            "c10_2s": 50.0,
+            "c10_3ps": 8.2,
+            "hop_f1": 14.18,
+            "path_comp": 33.05
+          },
+          "widesearch80": {
+            "precision": 55.24,
+            "recall": 95.05,
+            "f1": 65.45,
+            "avg_pred": 2.92,
+            "c5": 89.19,
+            "c10": 89.19,
+            "c10_1s": 100.0,
+            "c10_2s": 62.5,
+            "c10_3ps": 0.0,
+            "hop_f1": 46.47,
+            "path_comp": 86.49
+          },
+          "modulec120": {
+            "precision": 34.07,
+            "recall": 39.68,
+            "f1": 33.3,
+            "avg_pred": 4.85,
+            "c5": 11.54,
+            "c10": 11.54,
+            "c10_1s": 33.33,
+            "c10_2s": 46.67,
+            "c10_3ps": 4.65,
+            "hop_f1": 20.48,
+            "path_comp": 23.08
+          },
+          "moduled100": {
+            "precision": 56.59,
+            "recall": 77.99,
+            "f1": 61.66,
+            "avg_pred": 4.22,
+            "c5": 54.43,
+            "c10": 60.76,
+            "c10_1s": 95.0,
+            "c10_2s": 84.0,
+            "c10_3ps": 23.53,
+            "hop_f1": 33.79,
+            "path_comp": 60.76
+          }
+        },
+        "flat_top5": {
+          "genmem_blind": {
+            "precision": 31.56,
+            "recall": 76.52,
+            "f1": 42.53,
+            "avg_pred": 5.0,
+            "c5": 55.56,
+            "c10": 55.56,
+            "c10_1s": 100.0,
+            "c10_2s": 50.0,
+            "c10_3ps": 27.78,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 30.55,
+            "recall": 76.19,
+            "f1": 41.52,
+            "avg_pred": 5.0,
+            "c5": 57.14,
+            "c10": 57.14,
+            "c10_1s": 100.0,
+            "c10_2s": 57.14,
+            "c10_3ps": 22.58,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 35.78,
+            "recall": 80.26,
+            "f1": 45.72,
+            "avg_pred": 5.0,
+            "c5": 68.89,
+            "c10": 68.89,
+            "c10_1s": 96.0,
+            "c10_2s": 85.71,
+            "c10_3ps": 26.67,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 30.55,
+            "recall": 64.73,
+            "f1": 37.87,
+            "avg_pred": 4.99,
+            "c5": 42.37,
+            "c10": 42.37,
+            "c10_1s": 100.0,
+            "c10_2s": 60.71,
+            "c10_3ps": 6.56,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 24.86,
+            "recall": 97.3,
+            "f1": 38.71,
+            "avg_pred": 5.0,
+            "c5": 94.59,
+            "c10": 94.59,
+            "c10_1s": 100.0,
+            "c10_2s": 75.0,
+            "c10_3ps": 100.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 34.62,
+            "recall": 41.96,
+            "f1": 34.61,
+            "avg_pred": 5.0,
+            "c5": 19.23,
+            "c10": 19.23,
+            "c10_1s": 66.67,
+            "c10_2s": 80.0,
+            "c10_3ps": 6.98,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 33.67,
+            "recall": 76.16,
+            "f1": 44.18,
+            "avg_pred": 5.0,
+            "c5": 60.76,
+            "c10": 60.76,
+            "c10_1s": 90.0,
+            "c10_2s": 80.0,
+            "c10_3ps": 29.41,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        },
+        "flat_top10": {
+          "genmem_blind": {
+            "precision": 19.56,
+            "recall": 86.3,
+            "f1": 30.94,
+            "avg_pred": 10.0,
+            "c5": 55.56,
+            "c10": 71.11,
+            "c10_1s": 100.0,
+            "c10_2s": 78.57,
+            "c10_3ps": 44.44,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 18.35,
+            "recall": 84.4,
+            "f1": 29.07,
+            "avg_pred": 10.0,
+            "c5": 57.14,
+            "c10": 70.33,
+            "c10_1s": 100.0,
+            "c10_2s": 77.14,
+            "c10_3ps": 38.71,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 21.22,
+            "recall": 85.67,
+            "f1": 31.52,
+            "avg_pred": 10.0,
+            "c5": 68.89,
+            "c10": 73.33,
+            "c10_1s": 96.0,
+            "c10_2s": 88.57,
+            "c10_3ps": 36.67,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 20.04,
+            "recall": 77.1,
+            "f1": 29.72,
+            "avg_pred": 9.95,
+            "c5": 42.37,
+            "c10": 57.63,
+            "c10_1s": 100.0,
+            "c10_2s": 82.14,
+            "c10_3ps": 26.23,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 14.32,
+            "recall": 99.61,
+            "f1": 24.04,
+            "avg_pred": 10.0,
+            "c5": 94.59,
+            "c10": 100.0,
+            "c10_1s": 100.0,
+            "c10_2s": 100.0,
+            "c10_3ps": 100.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 26.25,
+            "recall": 55.9,
+            "f1": 32.89,
+            "avg_pred": 10.0,
+            "c5": 19.23,
+            "c10": 26.92,
+            "c10_1s": 100.0,
+            "c10_2s": 80.0,
+            "c10_3ps": 15.12,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 21.27,
+            "recall": 90.93,
+            "f1": 33.07,
+            "avg_pred": 10.0,
+            "c5": 60.76,
+            "c10": 81.01,
+            "c10_1s": 100.0,
+            "c10_2s": 96.0,
+            "c10_3ps": 58.82,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        }
+      },
+      "macro_6ds": {
+        "forest_nat": {
+          "f1": 52.2383,
+          "precision": 48.5167,
+          "recall": 69.9533,
+          "c5": 49.8083,
+          "c10": 52.215,
+          "c10_1s": 88.055,
+          "c10_2s": 59.3383,
+          "c10_3ps": 12.36,
+          "avg_pred": 4.2017,
+          "hop_f1": 25.5883,
+          "path_comp": 52.6
+        },
+        "flat_top5": {
+          "f1": 40.6033,
+          "precision": 31.84,
+          "recall": 72.8217,
+          "c5": 56.9,
+          "c10": 56.9,
+          "c10_1s": 92.1117,
+          "c10_2s": 71.9033,
+          "c10_3ps": 32.9,
+          "avg_pred": 4.9983,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        },
+        "flat_top10": {
+          "f1": 30.3633,
+          "precision": 20.4433,
+          "recall": 82.585,
+          "c5": 56.9,
+          "c10": 68.3333,
+          "c10_1s": 99.3333,
+          "c10_2s": 87.5467,
+          "c10_3ps": 46.88,
+          "avg_pred": 9.9917,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        }
+      }
+    },
+    "qwen3_14b": {
+      "display_name": "MemoryFlow-Qwen3-14B",
+      "family": "Qwen3",
+      "params_b": 14.0,
+      "architecture": {
+        "num_layers": 40,
+        "num_heads": 40,
+        "num_kv_heads": 8,
+        "gqa_ratio": "5:1",
+        "head_dim": 128,
+        "hidden_size": 5120,
+        "total_heads": 1600,
+        "qk_norm": true,
+        "native_max_pos": 40960
+      },
+      "selected_heads": [
+        [
+          21,
+          5
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          22,
+          17
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          15,
+          23
+        ]
+      ],
+      "selected_weights_raw": [
+        0.028258174373992105,
+        0.027621015445565424,
+        0.020897241977558614,
+        0.018861064571411477,
+        0.01824467900376341
+      ],
+      "oproj_sha256": "1945cc4c3a37f7e8db3e3af9e45b4d7ee5a4103df1fa83a9360221c5ad872af9",
+      "matches_243_probe_sha256": true,
+      "runtime_350_sec": 1715.11,
+      "runtime_300_sec": 1287.33,
+      "runtime_650_sec": 3002.43,
+      "peak_vram_650_gib": 37.085,
+      "oom_fallbacks_650": 0,
+      "per_ds_300_meta": {
+        "widesearch80": {
+          "method": "mf_qwen3_14b",
+          "dataset": "widesearch80",
+          "heads": [
+            [
+              21,
+              5
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              22,
+              17
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          "head_weights": {
+            "21_5": 0.248135,
+            "25_28": 0.24254,
+            "22_17": 0.183499,
+            "21_7": 0.165619,
+            "15_23": 0.160207
+          },
+          "n_targets": 80,
+          "forward_passes": 113,
+          "total_tokens_processed": 996573,
+          "yarn_calls": 0,
+          "max_seq_len_seen": 17887,
+          "oom_fallbacks": 0,
+          "load_seconds": 11.657,
+          "runtime_seconds": 101.548,
+          "peak_vram_gib": 29.777
+        },
+        "modulec120": {
+          "method": "mf_qwen3_14b",
+          "dataset": "modulec120",
+          "heads": [
+            [
+              21,
+              5
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              22,
+              17
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          "head_weights": {
+            "21_5": 0.248135,
+            "25_28": 0.24254,
+            "22_17": 0.183499,
+            "21_7": 0.165619,
+            "15_23": 0.160207
+          },
+          "n_targets": 120,
+          "forward_passes": 255,
+          "total_tokens_processed": 4531981,
+          "yarn_calls": 2,
+          "max_seq_len_seen": 41711,
+          "oom_fallbacks": 0,
+          "load_seconds": 11.657,
+          "runtime_seconds": 533.541,
+          "peak_vram_gib": 32.787
+        },
+        "moduled100": {
+          "method": "mf_qwen3_14b",
+          "dataset": "moduled100",
+          "heads": [
+            [
+              21,
+              5
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              22,
+              17
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          "head_weights": {
+            "21_5": 0.248135,
+            "25_28": 0.24254,
+            "22_17": 0.183499,
+            "21_7": 0.165619,
+            "15_23": 0.160207
+          },
+          "n_targets": 100,
+          "forward_passes": 146,
+          "total_tokens_processed": 4516678,
+          "yarn_calls": 43,
+          "max_seq_len_seen": 75718,
+          "oom_fallbacks": 0,
+          "load_seconds": 11.657,
+          "runtime_seconds": 652.237,
+          "peak_vram_gib": 37.085
+        }
+      },
+      "per_ds": {
+        "forest_nat": {
+          "genmem_blind": {
+            "precision": 46.85,
+            "recall": 71.37,
+            "f1": 49.63,
+            "avg_pred": 4.09,
+            "c5": 51.11,
+            "c10": 55.56,
+            "c10_1s": 100.0,
+            "c10_2s": 57.14,
+            "c10_3ps": 22.22,
+            "hop_f1": 25.37,
+            "path_comp": 55.56
+          },
+          "genmem100": {
+            "precision": 47.33,
+            "recall": 73.19,
+            "f1": 51.24,
+            "avg_pred": 4.15,
+            "c5": 51.65,
+            "c10": 56.04,
+            "c10_1s": 100.0,
+            "c10_2s": 57.14,
+            "c10_3ps": 19.35,
+            "hop_f1": 28.06,
+            "path_comp": 54.95
+          },
+          "dr2_100": {
+            "precision": 63.44,
+            "recall": 76.11,
+            "f1": 64.68,
+            "avg_pred": 4.14,
+            "c5": 58.89,
+            "c10": 60.0,
+            "c10_1s": 100.0,
+            "c10_2s": 68.57,
+            "c10_3ps": 16.67,
+            "hop_f1": 13.63,
+            "path_comp": 58.89
+          },
+          "moduleb150": {
+            "precision": 40.96,
+            "recall": 67.43,
+            "f1": 46.9,
+            "avg_pred": 5.02,
+            "c5": 39.83,
+            "c10": 44.07,
+            "c10_1s": 96.55,
+            "c10_2s": 67.86,
+            "c10_3ps": 8.2,
+            "hop_f1": 13.83,
+            "path_comp": 34.75
+          },
+          "widesearch80": {
+            "precision": 52.08,
+            "recall": 95.05,
+            "f1": 63.12,
+            "avg_pred": 3.03,
+            "c5": 89.19,
+            "c10": 89.19,
+            "c10_1s": 100.0,
+            "c10_2s": 62.5,
+            "c10_3ps": 0.0,
+            "hop_f1": 45.76,
+            "path_comp": 86.49
+          },
+          "modulec120": {
+            "precision": 35.36,
+            "recall": 41.0,
+            "f1": 34.61,
+            "avg_pred": 4.77,
+            "c5": 14.42,
+            "c10": 16.35,
+            "c10_1s": 66.67,
+            "c10_2s": 66.67,
+            "c10_3ps": 5.81,
+            "hop_f1": 19.58,
+            "path_comp": 25.0
+          },
+          "moduled100": {
+            "precision": 61.32,
+            "recall": 82.53,
+            "f1": 66.11,
+            "avg_pred": 4.2,
+            "c5": 55.7,
+            "c10": 64.56,
+            "c10_1s": 95.0,
+            "c10_2s": 76.0,
+            "c10_3ps": 38.24,
+            "hop_f1": 35.45,
+            "path_comp": 64.56
+          }
+        },
+        "flat_top5": {
+          "genmem_blind": {
+            "precision": 33.33,
+            "recall": 78.3,
+            "f1": 44.5,
+            "avg_pred": 5.0,
+            "c5": 57.78,
+            "c10": 57.78,
+            "c10_1s": 100.0,
+            "c10_2s": 50.0,
+            "c10_3ps": 33.33,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 32.09,
+            "recall": 78.08,
+            "f1": 43.27,
+            "avg_pred": 5.0,
+            "c5": 58.24,
+            "c10": 58.24,
+            "c10_1s": 100.0,
+            "c10_2s": 60.0,
+            "c10_3ps": 22.58,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 37.78,
+            "recall": 82.13,
+            "f1": 47.52,
+            "avg_pred": 5.0,
+            "c5": 70.0,
+            "c10": 70.0,
+            "c10_1s": 96.0,
+            "c10_2s": 88.57,
+            "c10_3ps": 26.67,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 31.06,
+            "recall": 65.29,
+            "f1": 38.57,
+            "avg_pred": 4.99,
+            "c5": 44.07,
+            "c10": 44.07,
+            "c10_1s": 96.55,
+            "c10_2s": 64.29,
+            "c10_3ps": 9.84,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 24.32,
+            "recall": 94.47,
+            "f1": 37.39,
+            "avg_pred": 5.0,
+            "c5": 89.19,
+            "c10": 89.19,
+            "c10_1s": 100.0,
+            "c10_2s": 62.5,
+            "c10_3ps": 0.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 36.92,
+            "recall": 44.67,
+            "f1": 36.87,
+            "avg_pred": 5.0,
+            "c5": 21.15,
+            "c10": 21.15,
+            "c10_1s": 100.0,
+            "c10_2s": 80.0,
+            "c10_3ps": 8.14,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 37.22,
+            "recall": 83.04,
+            "f1": 48.78,
+            "avg_pred": 5.0,
+            "c5": 65.82,
+            "c10": 65.82,
+            "c10_1s": 95.0,
+            "c10_2s": 84.0,
+            "c10_3ps": 35.29,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        },
+        "flat_top10": {
+          "genmem_blind": {
+            "precision": 20.44,
+            "recall": 89.48,
+            "f1": 32.35,
+            "avg_pred": 10.0,
+            "c5": 57.78,
+            "c10": 75.56,
+            "c10_1s": 100.0,
+            "c10_2s": 85.71,
+            "c10_3ps": 50.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "genmem100": {
+            "precision": 18.68,
+            "recall": 85.75,
+            "f1": 29.65,
+            "avg_pred": 10.0,
+            "c5": 58.24,
+            "c10": 71.43,
+            "c10_1s": 100.0,
+            "c10_2s": 77.14,
+            "c10_3ps": 41.94,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "dr2_100": {
+            "precision": 21.33,
+            "recall": 86.05,
+            "f1": 31.65,
+            "avg_pred": 10.0,
+            "c5": 70.0,
+            "c10": 74.44,
+            "c10_1s": 96.0,
+            "c10_2s": 91.43,
+            "c10_3ps": 36.67,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduleb150": {
+            "precision": 19.62,
+            "recall": 75.76,
+            "f1": 29.07,
+            "avg_pred": 9.95,
+            "c5": 44.07,
+            "c10": 58.47,
+            "c10_1s": 100.0,
+            "c10_2s": 82.14,
+            "c10_3ps": 27.87,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "widesearch80": {
+            "precision": 13.51,
+            "recall": 97.49,
+            "f1": 22.95,
+            "avg_pred": 10.0,
+            "c5": 89.19,
+            "c10": 97.3,
+            "c10_1s": 100.0,
+            "c10_2s": 87.5,
+            "c10_3ps": 100.0,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "modulec120": {
+            "precision": 26.06,
+            "recall": 57.43,
+            "f1": 33.16,
+            "avg_pred": 10.0,
+            "c5": 21.15,
+            "c10": 31.73,
+            "c10_1s": 100.0,
+            "c10_2s": 93.33,
+            "c10_3ps": 18.6,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          },
+          "moduled100": {
+            "precision": 21.65,
+            "recall": 91.8,
+            "f1": 33.67,
+            "avg_pred": 10.0,
+            "c5": 65.82,
+            "c10": 83.54,
+            "c10_1s": 95.0,
+            "c10_2s": 96.0,
+            "c10_3ps": 67.65,
+            "hop_f1": 0.0,
+            "path_comp": 0.0
+          }
+        }
+      },
+      "macro_6ds": {
+        "forest_nat": {
+          "f1": 54.175,
+          "precision": 50.0017,
+          "recall": 72.2483,
+          "c5": 51.5233,
+          "c10": 54.955,
+          "c10_1s": 93.0367,
+          "c10_2s": 66.4567,
+          "c10_3ps": 15.19,
+          "avg_pred": 4.2083,
+          "hop_f1": 25.6033,
+          "path_comp": 54.2083
+        },
+        "flat_top5": {
+          "f1": 42.2717,
+          "precision": 33.4383,
+          "recall": 74.65,
+          "c5": 58.0017,
+          "c10": 58.0017,
+          "c10_1s": 97.925,
+          "c10_2s": 71.56,
+          "c10_3ps": 18.8783,
+          "avg_pred": 4.9983,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        },
+        "flat_top10": {
+          "f1": 30.475,
+          "precision": 20.435,
+          "recall": 83.0017,
+          "c5": 58.0017,
+          "c10": 70.1733,
+          "c10_1s": 98.5,
+          "c10_2s": 89.3517,
+          "c10_3ps": 50.1317,
+          "avg_pred": 9.9917,
+          "hop_f1": 0.0,
+          "path_comp": 0.0
+        }
+      }
+    }
+  },
+  "reference_650_scoreboard_keys": [
+    "benchmark_total_targets",
+    "subsets",
+    "rows",
+    "widesearch80_workloads",
+    "moduled100_workloads",
+    "modc_workloads",
+    "contextcite_meta",
+    "contextcite_diagnostics",
+    "modb_subdomains",
+    "table2b_650"
+  ]
+}

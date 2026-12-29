@@ -1,0 +1,5 @@
+M_claims_per_report,total_claims,full28_784h_s,full28_784h_ms_per_claim,full28_784h_prefills,sparse_nr_s,sparse_nr_ms_per_claim,sparse_nr_prefills,mf_reuse_s,mf_reuse_ms_per_claim,mf_reuse_prefills,speedup_reuse_vs_sparse_nr,speedup_mf_vs_full784,vram_full784_gib,vram_sparse_nr_gib,vram_mf_reuse_gib
+1,10,27.76,2776.24,10,21.69,2168.91,10,21.82,2182.38,10,0.99,1.27,20.65,20.64,20.47
+5,50,141.65,2832.90,50,108.99,2179.74,50,21.93,438.55,10,4.97,6.46,20.65,20.64,20.50
+10,100,284.63,2846.31,100,219.26,2192.63,100,22.41,224.12,10,9.78,12.70,20.65,20.64,20.54
+20,200,576.71,2883.52,200,444.02,2220.08,200,22.90,114.48,10,19.39,25.19,20.65,20.64,20.64

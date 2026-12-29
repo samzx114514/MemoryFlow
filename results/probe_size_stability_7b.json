@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "model_path": "/data/pkuiti/songzhengxing_intern/model/Qwen2.5-7B-Instruct",
+    "elapsed_sec": 216.93,
+    "peak_vram_gib": 21.522,
+    "oproj_sha256_before": "909173e4b0a65e34d3d53d4568098b696e98ae471c62fb2948894dc60463bea7",
+    "oproj_sha256_after": "909173e4b0a65e34d3d53d4568098b696e98ae471c62fb2948894dc60463bea7",
+    "weights_unchanged": true,
+    "mean_loss_full": 1.2216,
+    "mean_loss_nogold": 1.9511,
+    "mean_delta_loss": 0.7296,
+    "positive_delta_rate": 86.96
+  },
+  "full_18_rank_19_15": 2,
+  "full_18_top16": [
+    [
+      19,
+      2
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      17,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      15,
+      20
+    ]
+  ],
+  "stability_sweep": [
+    {
+      "n_probe_trajs": 4,
+      "n_trials": 200,
+      "rank_19_15_median": 6.0,
+      "rank_19_15_mean": 15.12,
+      "rank_19_15_top1_rate": 6.5,
+      "rank_19_15_top3_rate": 26.0,
+      "rank_19_15_top5_rate": 44.0,
+      "top5_jaccard_mean": 0.2068,
+      "top16_jaccard_mean": 0.2248,
+      "canonical5_recall_mean": 28.7
+    },
+    {
+      "n_probe_trajs": 8,
+      "n_trials": 200,
+      "rank_19_15_median": 4.0,
+      "rank_19_15_mean": 4.74,
+      "rank_19_15_top1_rate": 6.0,
+      "rank_19_15_top3_rate": 47.0,
+      "rank_19_15_top5_rate": 75.0,
+      "top5_jaccard_mean": 0.3597,
+      "top16_jaccard_mean": 0.3677,
+      "canonical5_recall_mean": 36.5
+    },
+    {
+      "n_probe_trajs": 12,
+      "n_trials": 200,
+      "rank_19_15_median": 3.0,
+      "rank_19_15_mean": 2.98,
+      "rank_19_15_top1_rate": 12.5,
+      "rank_19_15_top3_rate": 73.0,
+      "rank_19_15_top5_rate": 94.5,
+      "top5_jaccard_mean": 0.5289,
+      "top16_jaccard_mean": 0.4856,
+      "canonical5_recall_mean": 41.7
+    },
+    {
+      "n_probe_trajs": 16,
+      "n_trials": 200,
+      "rank_19_15_median": 2.0,
+      "rank_19_15_mean": 1.88,
+      "rank_19_15_top1_rate": 34.0,
+      "rank_19_15_top3_rate": 99.5,
+      "rank_19_15_top5_rate": 100.0,
+      "top5_jaccard_mean": 0.7023,
+      "top16_jaccard_mean": 0.6881,
+      "canonical5_recall_mean": 44.4
+    },
+    {
+      "n_probe_trajs": 18,
+      "n_trials": 1,
+      "rank_19_15_median": 2.0,
+      "rank_19_15_mean": 2.0,
+      "rank_19_15_top1_rate": 0.0,
+      "rank_19_15_top3_rate": 100.0,
+      "rank_19_15_top5_rate": 100.0,
+      "top5_jaccard_mean": 1.0,
+      "top16_jaccard_mean": 1.0,
+      "canonical5_recall_mean": 40.0
+    }
+  ],
+  "full_18_gated_top5": [
+    [
+      19,
+      15
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "gated_stability_sweep": [
+    {
+      "n_probe_trajs": 4,
+      "gated_rank_19_15_median": 3.0,
+      "gated_rank_19_15_top1_rate": 22.5,
+      "gated_rank_19_15_top3_rate": 56.5,
+      "gated_top5_jaccard": 0.276
+    },
+    {
+      "n_probe_trajs": 8,
+      "gated_rank_19_15_median": 2.0,
+      "gated_rank_19_15_top1_rate": 35.5,
+      "gated_rank_19_15_top3_rate": 86.5,
+      "gated_top5_jaccard": 0.4173
+    },
+    {
+      "n_probe_trajs": 12,
+      "gated_rank_19_15_median": 1.0,
+      "gated_rank_19_15_top1_rate": 63.5,
+      "gated_rank_19_15_top3_rate": 98.0,
+      "gated_top5_jaccard": 0.5578
+    },
+    {
+      "n_probe_trajs": 16,
+      "gated_rank_19_15_median": 1.0,
+      "gated_rank_19_15_top1_rate": 98.0,
+      "gated_rank_19_15_top3_rate": 100.0,
+      "gated_top5_jaccard": 0.8202
+    },
+    {
+      "n_probe_trajs": 18,
+      "gated_rank_19_15_median": 1.0,
+      "gated_rank_19_15_top1_rate": 100.0,
+      "gated_rank_19_15_top3_rate": 100.0,
+      "gated_top5_jaccard": 1.0
+    }
+  ]
+}

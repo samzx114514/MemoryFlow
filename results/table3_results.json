@@ -1,0 +1,245 @@
+{
+  "sha256_verified": "b7fbf533c1290efe8ecfbe34de2c8eedc0d6b70c1e38243195f5a670a203f40c",
+  "batch_equivalence_max_abs_diff": 0.0008002814811441036,
+  "workload_3a": {
+    "n_trajectories": 49,
+    "n_targets": 124,
+    "composition": "GenMem-100 (37 trajs, 100 targets, 20 shared calls) + DR2-Shared12 (12 trajs, 24 targets, 12 shared calls)",
+    "config1_baseline_full28_784h": {
+      "prefills": 240,
+      "total_tokens": 2171812,
+      "gpu_compute_s": 522.079,
+      "wall_clock_s": 523.131,
+      "post_delivery_wait_s": 523.131,
+      "peak_vram_gib": 21.442,
+      "scores": {
+        "genmem100_f1": 50.94,
+        "genmem_blind_f1": 50.1,
+        "dr2_shared12_f1": 73.36,
+        "workload_macro_f1": 62.15,
+        "workload_blind_macro_f1": 61.73
+      }
+    },
+    "config2_sparse5_l22_noreuse": {
+      "prefills": 234,
+      "total_tokens": 2255166,
+      "gpu_compute_s": 166.613,
+      "wall_clock_s": 171.106,
+      "post_delivery_wait_s": 171.106,
+      "peak_vram_gib": 21.351,
+      "scores": {
+        "genmem100_f1": 52.98,
+        "genmem_blind_f1": 50.78,
+        "dr2_shared12_f1": 75.49,
+        "workload_macro_f1": 64.23,
+        "workload_blind_macro_f1": 63.14
+      }
+    },
+    "config3_prefill_reuse": {
+      "prefills": 126,
+      "total_tokens": 1205260,
+      "gpu_compute_s": 88.652,
+      "wall_clock_s": 90.941,
+      "post_delivery_wait_s": 90.941,
+      "peak_vram_gib": 21.351,
+      "scores": {
+        "genmem100_f1": 52.98,
+        "genmem_blind_f1": 50.78,
+        "dr2_shared12_f1": 75.49,
+        "workload_macro_f1": 64.23,
+        "workload_blind_macro_f1": 63.14
+      }
+    },
+    "config4_workload_batching": {
+      "prefills": 59,
+      "unique_calls_scored": 126,
+      "avg_batch_size": 2.14,
+      "max_batch_size": 7,
+      "total_tokens": 1205260,
+      "gpu_compute_s": 89.232,
+      "wall_clock_s": 91.592,
+      "post_delivery_wait_s": 91.592,
+      "peak_vram_gib": 21.351,
+      "scores": {
+        "genmem100_f1": 52.98,
+        "genmem_blind_f1": 50.78,
+        "dr2_shared12_f1": 75.49,
+        "workload_macro_f1": 64.23,
+        "workload_blind_macro_f1": 63.14
+      }
+    },
+    "config4b_intratraj_batching": {
+      "prefills": 118,
+      "unique_calls_scored": 126,
+      "avg_batch_size": 1.07,
+      "max_batch_size": 3,
+      "total_tokens": 1205260,
+      "gpu_compute_s": 89.113,
+      "wall_clock_s": 91.446,
+      "post_delivery_wait_s": 91.446,
+      "peak_vram_gib": 21.351,
+      "scores": {
+        "genmem100_f1": 52.98,
+        "genmem_blind_f1": 50.78,
+        "dr2_shared12_f1": 75.49,
+        "workload_macro_f1": 64.23,
+        "workload_blind_macro_f1": 63.14
+      }
+    },
+    "config5_async_pipeline": {
+      "prefills_post_delivery": 68,
+      "total_gpu_compute_online_s": 88.652,
+      "total_gpu_compute_batched_s": 89.232,
+      "post_delivery_gpu_s": 55.363,
+      "post_delivery_wait_s": 56.71,
+      "per_traj_wait_median_s": 0.6522,
+      "per_traj_wait_mean_s": 1.1574,
+      "per_traj_wait_p90_s": 3.7601,
+      "per_delivery_call_median_s": 0.3028,
+      "per_delivery_call_mean_s": 0.8142,
+      "genmem_traj_wait_median_s": 0.3033,
+      "genmem_traj_wait_sum_s": 20.263,
+      "dr2_traj_wait_median_s": 3.7601,
+      "dr2_traj_wait_sum_s": 36.447,
+      "per_inter_call_async_median_s": 0.2002,
+      "per_inter_call_async_max_s": 4.5843,
+      "n_async_inter_calls": 58,
+      "peak_vram_gib": 21.351,
+      "scores": {
+        "genmem100_f1": 52.98,
+        "genmem_blind_f1": 50.78,
+        "dr2_shared12_f1": 75.49,
+        "workload_macro_f1": 64.23,
+        "workload_blind_macro_f1": 63.14
+      }
+    }
+  },
+  "workload_3b": {
+    "selected_calls": [
+      {
+        "trajectory_id": "sp2::drb2_ds::3",
+        "call_id": "call_80",
+        "seq_len": 5506
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::6",
+        "call_id": "call_42",
+        "seq_len": 52185
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::7",
+        "call_id": "call_73",
+        "seq_len": 11484
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::11",
+        "call_id": "call_60",
+        "seq_len": 5054
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::21",
+        "call_id": "call_58",
+        "seq_len": 16082
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::25",
+        "call_id": "call_51",
+        "seq_len": 52809
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::28",
+        "call_id": "call_18",
+        "seq_len": 25388
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::39",
+        "call_id": "call_39",
+        "seq_len": 55678
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::46",
+        "call_id": "call_14",
+        "seq_len": 27458
+      },
+      {
+        "trajectory_id": "sp2::drb2_ds::50",
+        "call_id": "call_17",
+        "seq_len": 49264
+      }
+    ],
+    "rows": [
+      {
+        "M_claims_per_report": 1,
+        "total_claims": 10,
+        "full28_784h_no_reuse_s": 27.762,
+        "full28_784h_prefills": 10,
+        "full28_784h_ms_per_claim": 2776.24,
+        "sparse5_l22_no_reuse_s": 21.689,
+        "sparse5_l22_no_reuse_prefills": 10,
+        "sparse5_l22_no_reuse_ms_per_claim": 2168.91,
+        "mf_reuse_s": 21.824,
+        "mf_reuse_prefills": 10,
+        "mf_reuse_ms_per_claim": 2182.38,
+        "speedup_reuse_vs_sparse_noreuse": 0.99,
+        "speedup_mf_vs_full784_noreuse": 1.27,
+        "vram_full784_gib": 20.646,
+        "vram_sparse_nr_gib": 20.644,
+        "vram_mf_reuse_gib": 20.468
+      },
+      {
+        "M_claims_per_report": 5,
+        "total_claims": 50,
+        "full28_784h_no_reuse_s": 141.645,
+        "full28_784h_prefills": 50,
+        "full28_784h_ms_per_claim": 2832.9,
+        "sparse5_l22_no_reuse_s": 108.987,
+        "sparse5_l22_no_reuse_prefills": 50,
+        "sparse5_l22_no_reuse_ms_per_claim": 2179.74,
+        "mf_reuse_s": 21.928,
+        "mf_reuse_prefills": 10,
+        "mf_reuse_ms_per_claim": 438.55,
+        "speedup_reuse_vs_sparse_noreuse": 4.97,
+        "speedup_mf_vs_full784_noreuse": 6.46,
+        "vram_full784_gib": 20.646,
+        "vram_sparse_nr_gib": 20.644,
+        "vram_mf_reuse_gib": 20.497
+      },
+      {
+        "M_claims_per_report": 10,
+        "total_claims": 100,
+        "full28_784h_no_reuse_s": 284.631,
+        "full28_784h_prefills": 100,
+        "full28_784h_ms_per_claim": 2846.31,
+        "sparse5_l22_no_reuse_s": 219.263,
+        "sparse5_l22_no_reuse_prefills": 100,
+        "sparse5_l22_no_reuse_ms_per_claim": 2192.63,
+        "mf_reuse_s": 22.412,
+        "mf_reuse_prefills": 10,
+        "mf_reuse_ms_per_claim": 224.12,
+        "speedup_reuse_vs_sparse_noreuse": 9.78,
+        "speedup_mf_vs_full784_noreuse": 12.7,
+        "vram_full784_gib": 20.646,
+        "vram_sparse_nr_gib": 20.644,
+        "vram_mf_reuse_gib": 20.542
+      },
+      {
+        "M_claims_per_report": 20,
+        "total_claims": 200,
+        "full28_784h_no_reuse_s": 576.705,
+        "full28_784h_prefills": 200,
+        "full28_784h_ms_per_claim": 2883.52,
+        "sparse5_l22_no_reuse_s": 444.016,
+        "sparse5_l22_no_reuse_prefills": 200,
+        "sparse5_l22_no_reuse_ms_per_claim": 2220.08,
+        "mf_reuse_s": 22.896,
+        "mf_reuse_prefills": 10,
+        "mf_reuse_ms_per_claim": 114.48,
+        "speedup_reuse_vs_sparse_noreuse": 19.39,
+        "speedup_mf_vs_full784_noreuse": 25.19,
+        "vram_full784_gib": 20.646,
+        "vram_sparse_nr_gib": 20.644,
+        "vram_mf_reuse_gib": 20.644
+      }
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "full": {
+    "judge_model": "/data/Qwen/Qwen3-14B",
+    "backend": "vllm",
+    "wall_clock_sec": 468.75,
+    "avg_latency_sec": 4.987,
+    "metrics": {
+      "ALL_94": {
+        "n": 94,
+        "acc_exact": 0.2234,
+        "acc_pm1": 0.4574,
+        "acc_pm3": 0.5851,
+        "mae_calls": 6.28,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 18284.9,
+        "token_compression_pct": 0.0
+      },
+      "B1a_traceelephant_swe": {
+        "n": 27,
+        "acc_exact": 0.2222,
+        "acc_pm1": 0.6667,
+        "acc_pm3": 0.7407,
+        "mae_calls": 4.11,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 16708.8,
+        "token_compression_pct": 0.0
+      },
+      "B1b_trajerrbench_swepro": {
+        "n": 27,
+        "acc_exact": 0.0741,
+        "acc_pm1": 0.1852,
+        "acc_pm3": 0.2963,
+        "mae_calls": 13.41,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 34075.3,
+        "token_compression_pct": 0.0
+      },
+      "B2_trajerrbench_tau2": {
+        "n": 40,
+        "acc_exact": 0.325,
+        "acc_pm1": 0.5,
+        "acc_pm3": 0.675,
+        "mae_calls": 2.92,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 8690.2,
+        "token_compression_pct": 0.0
+      }
+    }
+  },
+  "recency": {
+    "judge_model": "/data/Qwen/Qwen3-14B",
+    "backend": "vllm",
+    "wall_clock_sec": 74.29,
+    "avg_latency_sec": 0.79,
+    "metrics": {
+      "ALL_94": {
+        "n": 94,
+        "acc_exact": 0.1489,
+        "acc_pm1": 0.234,
+        "acc_pm3": 0.4149,
+        "mae_calls": 6.91,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 5414.9,
+        "token_compression_pct": 70.4
+      },
+      "B1a_traceelephant_swe": {
+        "n": 27,
+        "acc_exact": 0.1111,
+        "acc_pm1": 0.1481,
+        "acc_pm3": 0.2222,
+        "mae_calls": 8.59,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 4265.6,
+        "token_compression_pct": 74.5
+      },
+      "B1b_trajerrbench_swepro": {
+        "n": 27,
+        "acc_exact": 0.1111,
+        "acc_pm1": 0.2222,
+        "acc_pm3": 0.3333,
+        "mae_calls": 10.48,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 10661.3,
+        "token_compression_pct": 68.7
+      },
+      "B2_trajerrbench_tau2": {
+        "n": 40,
+        "acc_exact": 0.2,
+        "acc_pm1": 0.3,
+        "acc_pm3": 0.6,
+        "mae_calls": 3.38,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 2649.4,
+        "token_compression_pct": 69.5
+      }
+    }
+  },
+  "bm25": {
+    "judge_model": "/data/Qwen/Qwen3-14B",
+    "backend": "vllm",
+    "wall_clock_sec": 191.17,
+    "avg_latency_sec": 2.034,
+    "metrics": {
+      "ALL_94": {
+        "n": 94,
+        "acc_exact": 0.1915,
+        "acc_pm1": 0.3191,
+        "acc_pm3": 0.4574,
+        "mae_calls": 8.46,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 10210.1,
+        "token_compression_pct": 44.2
+      },
+      "B1a_traceelephant_swe": {
+        "n": 27,
+        "acc_exact": 0.2222,
+        "acc_pm1": 0.5556,
+        "acc_pm3": 0.7037,
+        "mae_calls": 4.15,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 8305.0,
+        "token_compression_pct": 50.3
+      },
+      "B1b_trajerrbench_swepro": {
+        "n": 27,
+        "acc_exact": 0.037,
+        "acc_pm1": 0.0741,
+        "acc_pm3": 0.1852,
+        "mae_calls": 19,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 20471.8,
+        "token_compression_pct": 39.9
+      },
+      "B2_trajerrbench_tau2": {
+        "n": 40,
+        "acc_exact": 0.275,
+        "acc_pm1": 0.325,
+        "acc_pm3": 0.475,
+        "mae_calls": 4.25,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 4569.3,
+        "token_compression_pct": 47.4
+      }
+    }
+  },
+  "at2": {
+    "judge_model": "/data/Qwen/Qwen3-14B",
+    "backend": "vllm",
+    "wall_clock_sec": 133.79,
+    "avg_latency_sec": 1.423,
+    "metrics": {
+      "ALL_94": {
+        "n": 94,
+        "acc_exact": 0.1596,
+        "acc_pm1": 0.2872,
+        "acc_pm3": 0.4574,
+        "mae_calls": 7.14,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 8335.4,
+        "token_compression_pct": 54.4
+      },
+      "B1a_traceelephant_swe": {
+        "n": 27,
+        "acc_exact": 0.0741,
+        "acc_pm1": 0.2963,
+        "acc_pm3": 0.4444,
+        "mae_calls": 4.44,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 4908.6,
+        "token_compression_pct": 70.6
+      },
+      "B1b_trajerrbench_swepro": {
+        "n": 27,
+        "acc_exact": 0.0,
+        "acc_pm1": 0.1481,
+        "acc_pm3": 0.2222,
+        "mae_calls": 15.78,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 17909.4,
+        "token_compression_pct": 47.4
+      },
+      "B2_trajerrbench_tau2": {
+        "n": 40,
+        "acc_exact": 0.325,
+        "acc_pm1": 0.375,
+        "acc_pm3": 0.625,
+        "mae_calls": 3.12,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 4186,
+        "token_compression_pct": 51.8
+      }
+    }
+  },
+  "memoryflow": {
+    "judge_model": "/data/Qwen/Qwen3-14B",
+    "backend": "vllm",
+    "wall_clock_sec": 138.36,
+    "avg_latency_sec": 1.472,
+    "metrics": {
+      "ALL_94": {
+        "n": 94,
+        "acc_exact": 0.1702,
+        "acc_pm1": 0.2872,
+        "acc_pm3": 0.5426,
+        "mae_calls": 5.46,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 8794.3,
+        "token_compression_pct": 51.9
+      },
+      "B1a_traceelephant_swe": {
+        "n": 27,
+        "acc_exact": 0.1852,
+        "acc_pm1": 0.3333,
+        "acc_pm3": 0.4815,
+        "mae_calls": 5,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 6559.6,
+        "token_compression_pct": 60.7
+      },
+      "B1b_trajerrbench_swepro": {
+        "n": 27,
+        "acc_exact": 0.037,
+        "acc_pm1": 0.2222,
+        "acc_pm3": 0.4444,
+        "mae_calls": 9.52,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 17814.6,
+        "token_compression_pct": 47.7
+      },
+      "B2_trajerrbench_tau2": {
+        "n": 40,
+        "acc_exact": 0.25,
+        "acc_pm1": 0.3,
+        "acc_pm3": 0.65,
+        "mae_calls": 3.02,
+        "parse_ok_rate": 1.0,
+        "avg_prompt_tokens": 4213.9,
+        "token_compression_pct": 51.5
+      }
+    }
+  }
+}

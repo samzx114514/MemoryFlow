@@ -1,0 +1,11 @@
+cohort_type,generator_cohort,n_trajs,n_targets,n_supported,Qwen2.5-1.5B_f1,Qwen2.5-7B_f1,Qwen3-4B_f1,Qwen3-8B_f1,Qwen3-14B_f1,Llama-3.1-8B_f1,Gemma-3-12B_Global_f1,Mistral-Nemo-12B_f1,AT2_plus_M2_Q2.5-7B_f1,FlashTrace_plus_M2_Q2.5-7B_f1,FlashTrace_plus_M2_Q3-8B_f1
+primary,"Qwen2.5-7B-Instruct (7B Open, Self-Replay)",71,80,37,68.08,69.76,65.45,67.62,63.12,72.51,72.63,66.61,72.23,47.69,46.27
+primary,Qwen3-27B/32B (27B-32B Open),29,52,45,77.37,77.05,76.01,76.70,77.29,76.04,78.04,70.32,73.95,68.54,64.55
+primary,DeepSeek Family (Flash/V4/R1),194,286,243,47.16,51.33,46.06,47.46,49.07,52.22,52.34,41.99,42.87,44.11,44.34
+primary,OpenAI (GPT-4o / GPT-5),42,52,45,48.86,54.75,46.87,48.99,47.75,52.60,48.39,48.29,49.88,42.73,47.57
+primary,Anthropic (Claude-3.7 / Opus-4.6),42,49,35,58.46,56.34,51.40,52.23,53.28,54.47,54.89,47.13,42.60,50.00,53.55
+primary,Other Closed (Kimi-K2.6 / Qwen3-Max / Grok-4.20),23,31,23,32.94,35.80,25.97,32.75,33.12,39.61,30.85,31.65,27.75,32.00,33.13
+primary,"DeerFlow Legacy (Unrecorded, GenMem-Blind)",19,49,45,50.64,50.78,46.93,50.24,49.63,52.57,51.38,47.66,48.29,44.55,46.53
+rollup,All Closed Frontier Combined (OpenAI+Anthropic+Other),107,132,103,48.57,51.06,43.74,46.46,46.36,50.33,46.68,44.18,42.47,42.81,46.38
+rollup,All Cross-Model Open/API (Excl. Qwen2.5-7B & Legacy),330,470,391,51.01,54.22,48.90,50.56,51.60,54.46,53.80,45.83,46.34,46.58,47.20
+rollup,All 599 Leak-Free Targets (Pooled Micro),420,599,473,52.31,55.11,50.00,51.86,52.32,55.70,55.05,47.63,48.55,46.47,47.07
