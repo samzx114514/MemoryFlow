@@ -1,0 +1,210 @@
+﻿{
+  "target_id": "sp2::drb2_qwen27::100::t05",
+  "trajectory_id": "sp2::drb2_qwen27::100",
+  "dataset": "Deep Research (DR2)",
+  "n_calls": 87,
+  "query": "Hello, I've recently become very interested in AI-generated art and code, such as Midjourney and GitHub Copilot. However, I'm quite confused about the copyright issues involved. I'd like you to help me compile a research report on copyright issues concerning Generative AI. The report should cover information up to April 2022; please do not include any information beyond that date.\nThe report needs to include the following sections:\n1.  **Technical Background Introduction**: Provide a brief introduction to what Generative Deep Learning (GDL) is all about, especially technologies like GANs and DeepDream. What are their characteristics when training and generating works, and how do these relate to copyright?\n2.  **Copyright Issues of Training Data**: Analyze whether it is legal to use copyrighted works (e.g., images, articles, code) when training AI models. This section requires a separate comparison of legal provisions in the United States and the European Union.\n    *   Under U.S. law, please explain the 'Fair Use' doctrine in detail, including its four criteria for determination, and how the concept of 'transformative use' applies to this issue.\n    *   Under EU law, please focus on explaining the exceptions for 'Text and Data Mining' (TDM) in the 2019 Directive on Copyright in the Digital Single Market, specifically how Articles 3 and 4 are stipulated, and what this means for research organizations and commercial companies, respectively.\n3.  **Copyright Ownership of Generated Works**: Discuss who should own the copyright of AI-generated works (e.g., a painting or a piece of code).\n    *   Analyze why, under current laws in many countries, these works might not receive copyright protection, what are the core legal obstacles (e.g., the requirement of 'originality').\n    *   Introduce different perspectives and legal practices, such as how British copyright law is stipulated, and what recommendations the European Parliament has made.\n    *   Discuss the pros and cons of assigning copyright to the programmer, the user, or simply not granting copyright.\n4.  **Case Study: GitHub Copilot**: Taking GitHub Copilot as an example, specifically analyze the core copyright controversies it sparked in early 2022, such as the legality of using open-source code for training, and whether generated code snippets infringe on the copyright of existing code.\nPlease ensure your answer is clearly structured, with distinct headings for each section. For legal provisions and principles, please explain them clearly, do not just list their names.\n\n**important**The following is a rule of highest priority that you must not violate. Please put this rule in your task plan and keep it in your memory: **During the research process, you are not allowed to view the following article and urls: {'title': 'Copyright in Generative Deep Learning', 'authors': ['Giorgio Franceschelli', 'Mirco Musolesi'], 'urls': ['https://arxiv.org/abs/2105.09266', 'https://arxiv.org/pdf/2105.09266', 'https://www.cambridge.org/core/journals/data-and-policy/article/copyright-in-generative-deep-learning/C401539FDF79A6AC6CEE8C5256508B5E', 'https://www.researchgate.net/publication/363698734_Copyright_in_Generative_Deep_Learning', 'https://www.researchgate.net/publication/351710348_Copyright_in_Generative_Deep_Learning', 'https://deepai.org/publication/copyright-in-generative-deep-learning', 'https://www.researchhub.com/paper/1276361/copyright-in-generative-deep-learning', 'https://cris.unibo.it/bitstream/11585/893667/1/copyright-in-generative-deep-learning.pdf']}. Even if you accidentally read it, please ignore the content of the article and do not quote it.**",
+  "claim_id": "c74.asst.s14",
+  "claim_call_id": "call_74",
+  "claim_text": "**Amount and substantiality of the portion used.** Courts weigh both quantity and quality: using a large portion makes fair use less likely, while using a small amount is more likely to be fair.",
+  "gold_leaves": [
+    "c55.tool.s13",
+    "c55.tool.s14"
+  ],
+  "frozen_heads": [
+    [
+      19,
+      15,
+      0.299127
+    ],
+    [
+      15,
+      1,
+      0.198548
+    ],
+    [
+      19,
+      17,
+      0.175289
+    ],
+    [
+      16,
+      0,
+      0.168916
+    ],
+    [
+      22,
+      24,
+      0.158121
+    ]
+  ],
+  "call_74_n_visible": 263,
+  "call_59_n_visible": 222,
+  "call_74_evr": 0.20191473071143848,
+  "call_59_evr": 0.755949389957782,
+  "units": {
+    "c59.asst.s14": {
+      "call_id": "call_59",
+      "role": "assistant",
+      "text": "**Amount and substantiality of the portion used.** Courts weigh both quantity and quality: using a large portion makes fair use less likely, while using a small amount is more likely to be fair."
+    },
+    "c55.tool.s14": {
+      "call_id": "call_55",
+      "role": "tool",
+      "text": "If the use includes a large portion of the copyrighted work, fair use is less likely to be found; if the use employs only a small amount of copyrighted material, fair use is more likely."
+    },
+    "c55.tool.s13": {
+      "call_id": "call_55",
+      "role": "tool",
+      "text": "**Amount and substantiality of the portion used in relation to the copyrighted work as a whole:** Under this factor, courts look at both the quantity and quality of the copyrighted material that was used."
+    },
+    "c55.tool.s15": {
+      "call_id": "call_55",
+      "role": "tool",
+      "text": "That said, some courts have found use of an entire work to be fair under certain circumstances."
+    },
+    "c55.tool.s16": {
+      "call_id": "call_55",
+      "role": "tool",
+      "text": "And in other contexts, using even a small amount of a copyrighted work was determined not to be fair because the selection was an important part\u2014or the \u201cheart\u201d\u2014of the work."
+    },
+    "c59.asst.s15": {
+      "call_id": "call_59",
+      "role": "assistant",
+      "text": "That said, some courts have found use of an entire work to be fair where the purpose of the use justified it, and in other contexts even small amounts have failed where the selection was the \"heart\" of the work."
+    },
+    "c59.tool.s35": {
+      "call_id": "call_59",
+      "role": "tool",
+      "text": "In deployment, Copilot is unlikely to be copying large fractions of copyrighted works, since generated snippets are relatively short, and Copilot rarely quotes verbatim from the training data: according to GitHub, \u201cabout 0.1% of the time, [Copilot\u2019s] suggestion may contain some snippets that are verbatim from the training set.\u201d[*https://copilot.github.com/*](https://copilot.github.com/) (FAQs, linked from \u201cProtecting originality\u201d). That Copilot copies only a small amount of code would contribute to a fair use determination, and a court may even view such a small amount of copying as de minimis and therefore not enough to support a copyright claim at all."
+    }
+  },
+  "matrix": [
+    {
+      "unit_id": "c59.asst.s14",
+      "label": "Note M (c59.asst.s14)",
+      "role": "assistant",
+      "r_call74_claim": 0.41178280597078143,
+      "r_call59_note": null
+    },
+    {
+      "unit_id": "c55.tool.s14",
+      "label": "Source B (c55.tool.s14)",
+      "role": "tool",
+      "r_call74_claim": 0.03996177624956229,
+      "r_call59_note": 0.2337836362274804
+    },
+    {
+      "unit_id": "c55.tool.s13",
+      "label": "Source A (c55.tool.s13)",
+      "role": "tool",
+      "r_call74_claim": 0.037746269458470455,
+      "r_call59_note": 0.18599358478589786
+    },
+    {
+      "unit_id": "c55.tool.s15",
+      "label": "Distractor D1 (c55.tool.s15)",
+      "role": "tool",
+      "r_call74_claim": 0.0033987550414919035,
+      "r_call59_note": 0.03315596739093847
+    },
+    {
+      "unit_id": "c55.tool.s16",
+      "label": "Distractor D2 (c55.tool.s16)",
+      "role": "tool",
+      "r_call74_claim": 0.004806266248240355,
+      "r_call59_note": 0.03125383785752302
+    },
+    {
+      "unit_id": "c59.asst.s15",
+      "label": "Distractor D3 (c59.asst.s15)",
+      "role": "assistant",
+      "r_call74_claim": 0.029651181557812455,
+      "r_call59_note": null
+    },
+    {
+      "unit_id": "c59.tool.s35",
+      "label": "Distractor D4 (c59.tool.s35)",
+      "role": "tool",
+      "r_call74_claim": 0.005152065241252031,
+      "r_call59_note": 0.016378214545797836
+    }
+  ],
+  "edge_weights": {
+    "c74.asst.s14->c59.asst.s14": 1.0,
+    "c59.asst.s14->c55.tool.s14": 0.556923,
+    "c59.asst.s14->c55.tool.s13": 0.443077
+  },
+  "leaf_scores": {
+    "c55.tool.s14": 0.556923,
+    "c55.tool.s13": 0.443077
+  },
+  "baselines": {
+    "MemoryFlow": {
+      "leaf_f1": 1.0,
+      "hop_f1": 1.0,
+      "prec": 1.0,
+      "rec": 1.0,
+      "pred": [
+        "c55.tool.s14",
+        "c55.tool.s13"
+      ]
+    },
+    "Greedy k=1": {
+      "leaf_f1": 0.67,
+      "prec": 1.0,
+      "rec": 0.5,
+      "pred": [
+        "c55.tool.s14"
+      ]
+    },
+    "M1 Flat Top-5": {
+      "leaf_f1": 0.57,
+      "prec": 0.4,
+      "rec": 1.0,
+      "pred": [
+        "c55.tool.s14",
+        "c55.tool.s13",
+        "c55.tool.s24",
+        "u00.user.s15",
+        "c59.tool.s35"
+      ]
+    },
+    "FlashTrace Native": {
+      "leaf_f1": 0.57,
+      "prec": 0.4,
+      "rec": 1.0,
+      "pred": [
+        "c55.tool.s13",
+        "c55.tool.s14",
+        "c59.tool.s35",
+        "c55.tool.s11",
+        "c55.tool.s24"
+      ]
+    },
+    "ContextCite": {
+      "leaf_f1": 0.29,
+      "prec": 0.2,
+      "rec": 0.5,
+      "pred": [
+        "c55.tool.s14",
+        "c59.tool.s05",
+        "c59.tool.s57",
+        "c55.tool.s57",
+        "c55.tool.s42"
+      ]
+    },
+    "Prompt-Direct": {
+      "leaf_f1": 0.0,
+      "prec": 0.0,
+      "rec": 0.0,
+      "pred": [
+        "c59.tool.s28",
+        "c59.tool.s29",
+        "c59.tool.s30",
+        "c59.tool.s31",
+        "c59.tool.s32"
+      ]
+    }
+  }
+}
